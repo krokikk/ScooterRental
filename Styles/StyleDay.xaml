@@ -39,6 +39,7 @@
         <Setter Property="Background" Value="#f5e6d6"/>
         <Setter Property="Foreground" Value="#6b1e2a"/>
         <Setter Property="BorderBrush" Value="#490B1A"/>
+        <Setter Property="FontWeight" Value="Bold"/>
         <Setter Property="Height" Value="27"/>
     </Style>
 

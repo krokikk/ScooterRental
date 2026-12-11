@@ -38,7 +38,8 @@
                         <TextBlock Text="Роль: " Style="{DynamicResource Text}"/>
                         <TextBlock Text="{Binding Roles.Name}" Style="{DynamicResource Text}"/>
                     </StackPanel>
-                    <Button Content="Отчёты" Width="200" Margin="0,250,0,0" Click="Button_Click_1" ToolTip="Переход на страницу отчётов"/>
+                    <Button Content="Добавить пользователя" Width="200" ToolTip="Добавить нового порльзователя" Click="AddButton_Click"/>
+                    <Button Content="Отчёты" Width="200" Margin="0,230,0,0" Click="Button_Click_1" ToolTip="Переход на страницу отчётов"/>
                     <Button  Content="Выйти из аккаунта" Click="LeaveButton_Click" Width="200" ToolTip="Выход из аккаунта"/>
 
 
@@ -67,13 +68,13 @@
                     </ListBox>
                 </TabItem>
 
-                <TabItem Header="Отзывы" IsSelected="False">
+                <TabItem Header="Отзывы" IsSelected="False" Height="27" VerticalAlignment="Bottom">
                     <ListBox d:ItemsSource="{d:SampleData ItemCount=5}" x:Name="LBReview">
                         <ListBox.ItemTemplate>
                             <DataTemplate>
                                 <StackPanel>
                                     <TextBlock Text="{Binding User.Login, StringFormat=Пользователь: {0}}"/>
-                                    <TextBlock Text="{Binding VechiclesID, StringFormat=Транспорт: {0}}"/>
+                                    <TextBlock Text="{Binding  Vechicles.Vechicles_Types.Type_name, StringFormat=Транспорт: {0}}"/>
                                     <TextBlock Text="{Binding Text}" TextWrapping="Wrap"/>
                                     <TextBlock Text="{Binding Rate, StringFormat=Оценка: {0}}"/>
                                     <Button Content="Ответить" Height="20" Width="100" HorizontalAlignment="Left" ToolTip="Ответить на отзыв"/>

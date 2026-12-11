@@ -95,6 +95,22 @@ namespace ScooterRental.Pages
                 return;
             }
 
+            if (AgeDP.SelectedDate > DateTime.Today)
+            {
+                MessageBox.Show("Нельзя выбрать дату позже сегодняшнего дня!");
+                return;
+            }
+
+            DateTime birthDate = AgeDP.SelectedDate.Value;
+
+            int age = DateTime.Today.Year - birthDate.Year;
+
+            if (birthDate.Date > DateTime.Today.AddYears(-18))
+            {
+                MessageBox.Show("Регистрация доступна только с 18 лет!");
+                return;
+            }
+
             User currentUser = new User()
             {
                 FIO = FioTB.Text,
@@ -115,6 +131,7 @@ namespace ScooterRental.Pages
             NavigationService.Navigate(new MainPage(currentUser));
 
         }
+       
 
         // хэширование пароля
         public static string GetHash(String password)
@@ -139,15 +156,23 @@ namespace ScooterRental.Pages
             Themes.ChangeTheme();
         }
         // проверка ввода телефона
-        private void PhoneText(object sender, TextChangedEventArgs e)
+        private void PhoneTB_PreviewTextInput(object sender, TextCompositionEventArgs e)
         {
-            string digits = new string(
-                NumberTB.Text.Where(c => char.IsDigit(c)).ToArray());
+            e.Handled = !e.Text.All(char.IsDigit);
+        }
 
-            if (NumberTB.Text != digits)
+        private void PhoneTB_PreviewKeyDown(object sender, KeyEventArgs e)
+        {
+            if (NumberTB.CaretIndex <= 2 &&
+                (e.Key == Key.Back || e.Key == Key.Delete))
             {
-                NumberTB.Text = digits;
+                e.Handled = true;
             }
+        }
+        // проверка ввода фио
+        private void FioTB_PreviewTextInput(object sender, TextCompositionEventArgs e)
+        {
+            e.Handled = !e.Text.All(c => char.IsLetter(c));
         }
 
     }

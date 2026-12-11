@@ -19,6 +19,7 @@ namespace ScooterRental
         public int VechiclesID { get; set; }
         public string Text { get; set; }
         public int Rate { get; set; }
+        public string Answer { get; set; }
     
         public virtual User User { get; set; }
         public virtual Vechicles Vechicles { get; set; }

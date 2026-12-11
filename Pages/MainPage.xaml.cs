@@ -29,8 +29,6 @@ namespace ScooterRental.Pages
             InitializeComponent();
             currentUser = user;
 
-            ChooseCB.ItemsSource = Core.Context.Vechicles_Types.ToList();
-
             
         }
 
@@ -130,12 +128,23 @@ namespace ScooterRental.Pages
             if (ChooseCB.SelectedItem == null)
                 return;
 
-            var selectedModel = ChooseCB.SelectedItem as Vechicles_Types;
+            string selectedType = (ChooseCB.SelectedItem as ComboBoxItem)?.Content.ToString();
 
-            if (selectedModel == null)
-                return;
+            if (selectedType == "Все")
+            {
+                Scooter1.Visibility = Visibility.Visible;
+                Scooter2.Visibility = Visibility.Visible;
+                Scooter3.Visibility = Visibility.Visible;
+                Scooter4.Visibility = Visibility.Visible;
+                Scooter5.Visibility = Visibility.Visible;
+                Scooter6.Visibility = Visibility.Visible;
 
-            if (selectedModel.Type_name == "Электросамокат")
+                Bike1.Visibility = Visibility.Visible;
+                Bike2.Visibility = Visibility.Visible;
+                Bike3.Visibility = Visibility.Visible;
+                Bike4.Visibility = Visibility.Visible;
+            }
+            else if (selectedType == "Электросамокаты")
             {
                 Scooter1.Visibility = Visibility.Visible;
                 Scooter2.Visibility = Visibility.Visible;
@@ -149,7 +158,7 @@ namespace ScooterRental.Pages
                 Bike3.Visibility = Visibility.Collapsed;
                 Bike4.Visibility = Visibility.Collapsed;
             }
-            else if (selectedModel.Type_name == "Электровелосипед")
+            else if (selectedType == "Электровелосипеды")
             {
                 Scooter1.Visibility = Visibility.Collapsed;
                 Scooter2.Visibility = Visibility.Collapsed;
@@ -163,6 +172,12 @@ namespace ScooterRental.Pages
                 Bike3.Visibility = Visibility.Visible;
                 Bike4.Visibility = Visibility.Visible;
             }
+        
+        }
+
+        private void ExitButton_Click(object sender, RoutedEventArgs e)
+        {
+            NavigationService.Navigate(new AuthPage());
         }
     }
 }

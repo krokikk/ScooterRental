@@ -10,19 +10,30 @@ using System.Windows.Documents;
 using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
 using System.Windows.Shapes;
 
 namespace ScooterRental.Pages
 {
     /// <summary>
-    /// Логика взаимодействия для ReviewPage.xaml
+    /// Логика взаимодействия для ReviewWindow.xaml
     /// </summary>
-    public partial class ReviewPage : Page
+    public partial class ReviewWindow : Window
     {
-        public ReviewPage()
+        public User currentUser;
+        public ReviewWindow(User user, Vechicles vechicles)
         {
             InitializeComponent();
+            currentUser = user;
+        }
+
+        private void SendButton_Click(object sender, RoutedEventArgs e)
+        {
+
+        }
+
+        private void BackButton_Click(object sender, RoutedEventArgs e)
+        {
+
         }
     }
 }

@@ -20,13 +20,19 @@ namespace ScooterRental.Pages
     /// </summary>
     public partial class BlockWindow : Window
     {
-        public BlockWindow()
+        public User currentUser;
+        public BlockWindow(User user)
         {
             InitializeComponent();
+            currentUser = user;
+            
         }
 
         private void Button_Click(object sender, RoutedEventArgs e)
         {
+            Window window = new ReviewWindow(currentUser, null);
+            window.Show();
+            this.Close();
             
         }
     }

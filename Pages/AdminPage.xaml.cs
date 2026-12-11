@@ -32,12 +32,13 @@ namespace ScooterRental.Pages
             LoadReviews();
         }
 
+
         private void LoadUser()
         {
             var admin = Core.Context.User.FirstOrDefault(u => u.Login == currentUser.Login);
             DataContext = admin;
 
-            var user = Core.Context.User.ToList();
+            var user = Core.Context.User.Where(r => r.RoleID == 2 || r.RoleID == 3).ToList();
             LBUser.ItemsSource = user;
         }
 
@@ -63,7 +64,7 @@ namespace ScooterRental.Pages
                 RedactWindow window = new RedactWindow(selectedUser);
                 window.ShowDialog();
 
-                LBUser.ItemsSource = Core.Context.User.ToList();
+                LoadUser();
             }
         }
 
@@ -129,9 +130,15 @@ namespace ScooterRental.Pages
 
         }
 
+
         private void Button_Click_2(object sender, RoutedEventArgs e)
         {
             Themes.ChangeTheme();
+        }
+
+        private void AddButton_Click(object sender, RoutedEventArgs e)
+        {
+            
         }
     }
 }

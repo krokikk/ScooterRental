@@ -45,7 +45,8 @@
                     </StackPanel>
                     <Button Content="Оформить подписку" Click="ButtonSub_Click" Width="200" ToolTip="Оформление подписки"/>
                     <Button Content="Проверить наличие штрафов " Click="ButtonFine_Click" Width="200" ToolTip="Оплата и проверка штрафов"/>
-                    <Button Content="Сменить пароль" Width="200" Margin="0,150,0,0" Click="PassButton_Click" ToolTip="Переход к смене пароля"/>
+                    <TextBlock x:Name="TBFine" Text="У ВАС ЕСТЬ НЕОПЛАЧЕННЫЕ ШТРАФЫ!!!" HorizontalAlignment="Center" Foreground="Red" Visibility="Hidden"/>
+                    <Button Content="Сменить пароль" Width="200" Margin="0,130,0,0" Click="PassButton_Click" ToolTip="Переход к смене пароля"/>
                     <Button  Content="Выйти из аккаунта" Click="ButtonLeave_Click" Width="200" ToolTip="Выйти из аккаунта"/>
                     
                 </StackPanel>

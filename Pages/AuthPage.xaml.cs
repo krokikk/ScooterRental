@@ -38,7 +38,13 @@ namespace ScooterRental.Pages
 
             var currentUser = Core.Context.User.FirstOrDefault(u => u.Login == LoginTB.Text);
 
-            
+            if (currentUser.UserStatus == false)
+            {
+                Window window = new BlockWindow(currentUser);
+                window.Show();
+                return;
+            }
+
 
             if (currentUser != null)
             {
@@ -82,6 +88,7 @@ namespace ScooterRental.Pages
             }
         }
 
+        
         private void Reg_Click(object sender, RoutedEventArgs e)
         {
             NavigationService.Navigate(new RegPage());

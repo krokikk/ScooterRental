@@ -119,8 +119,11 @@
     <Compile Include="Pages\ReportPage.xaml.cs">
       <DependentUpon>ReportPage.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Pages\ReviewPage.xaml.cs">
-      <DependentUpon>ReviewPage.xaml</DependentUpon>
+    <Compile Include="Pages\RequestForUnblockingWindow.xaml.cs">
+      <DependentUpon>RequestForUnblockingWindow.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\ReviewWindow.xaml.cs">
+      <DependentUpon>ReviewWindow.xaml</DependentUpon>
     </Compile>
     <Compile Include="Pages\TripPage.xaml.cs">
       <DependentUpon>TripPage.xaml</DependentUpon>
@@ -223,7 +226,11 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="Pages\ReviewPage.xaml">
+    <Page Include="Pages\RequestForUnblockingWindow.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Pages\ReviewWindow.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>

@@ -22,7 +22,7 @@
             <Border Width="300" Style="{DynamicResource StackBorder}">
                 <StackPanel>
                     <TextBlock Text="Введите ФИО: " Style="{DynamicResource Text}"/>
-                    <TextBox x:Name="FioTB" ToolTip="Поле для ФИО"/>
+                    <TextBox x:Name="FioTB" ToolTip="Поле для ФИО" PreviewTextInput="FioTB_PreviewTextInput"/>
                     <TextBlock Text="Введите логин: " Style="{DynamicResource Text}"/>
                     <TextBox x:Name="LoginTB" ToolTip="Поле для логина"/>
                     <TextBlock Text="Введите пароль: " Style="{DynamicResource Text}"/>
@@ -32,7 +32,7 @@
                     <TextBlock Text="Введите дату рождения: " Style="{DynamicResource Text}"/>
                     <DatePicker x:Name="AgeDP"/>
                     <TextBlock Text="Введите номер телефона: " Style="{DynamicResource Text}"/>
-                    <TextBox x:Name="NumberTB" ToolTip="Поле для телефона" TextChanged="PhoneText" MaxLength="11"/>
+                    <TextBox x:Name="NumberTB" ToolTip="Поле для телефона" MaxLength="12" Text="+7" PreviewTextInput="PhoneTB_PreviewTextInput" PreviewKeyDown="PhoneTB_PreviewKeyDown"/>
                     <Button Content="Зарегистрироваться" Click="Reg_Click" Margin="3,20,3,5" Style="{DynamicResource ReverseButton}" Foreground="#f5e6d6" ToolTip="Подтвердить регистрацию"/>
                  </StackPanel>
             </Border>

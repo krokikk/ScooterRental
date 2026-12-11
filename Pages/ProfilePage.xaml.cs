@@ -31,6 +31,10 @@ namespace ScooterRental.Pages
             currentUser = user;
             LoadUser();
 
+            if (currentUser.IsFine == true)
+            {
+                TBFine.Visibility = Visibility.Visible;
+            }
         }
 
         private void LoadUser()
@@ -50,6 +54,8 @@ namespace ScooterRental.Pages
         {
 
         }
+
+
 
         private void ButtonLeave_Click(object sender, RoutedEventArgs e)
         {

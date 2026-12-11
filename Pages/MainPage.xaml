@@ -11,9 +11,17 @@
 
     <StackPanel>
         <StackPanel Orientation="Horizontal">
-            <Button Content="Сменить тему" ToolTip="Смена темы приложения" Click="ChangeTheme_Click" Margin="10" />
-            <ComboBox x:Name="ChooseCB" Margin="10" SelectionChanged="ChooseCB_SelectionChanged" DisplayMemberPath="Type_name" Width="150" ToolTip="Выбор типа транспорта"/>
-            <Button Content="Профиль" Click="ProfileClick" Margin="545,0,0,0" ToolTip="Перейти в профиль"/>
+            <Button Content="Сменить тему" ToolTip="Смена темы приложения" Click="ChangeTheme_Click" Margin="10" Padding="5"/>
+            <StackPanel>
+                <TextBlock Text="Тип транспорта" HorizontalAlignment="Center" Margin="5" Style="{DynamicResource TextOutBorder}"/>
+                <ComboBox x:Name="ChooseCB" Margin="5" SelectionChanged="ChooseCB_SelectionChanged" Width="150" ToolTip="Выбор типа транспорта">
+                    <ComboBoxItem Content="Все"/>
+                    <ComboBoxItem Content="Электросамокаты"/>
+                    <ComboBoxItem Content="Электровелосипеды"/>
+                </ComboBox>
+            </StackPanel>
+            <Button Content="Выйти из профиля" ToolTip="Переход на страницу входа" Padding="5" Margin="400,0,0,0" Click="ExitButton_Click"/>
+            <Button Content="Профиль" Click="ProfileClick" Margin="10" ToolTip="Перейти в профиль" Padding="5"/>
         </StackPanel>
         <Canvas>
             <Image Source="/Images/map.jpg" Height="506" Width="864" HorizontalAlignment="Center" VerticalAlignment="Top" Canvas.Left="12" Canvas.Top="4"/>

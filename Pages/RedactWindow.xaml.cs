@@ -11,7 +11,10 @@ using System.Windows.Documents;
 using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
+using System.Windows.Navigation;
 using System.Windows.Shapes;
+
+
 
 namespace ScooterRental.Pages
 {
@@ -58,22 +61,41 @@ namespace ScooterRental.Pages
             IsFineCB.IsChecked = currentUser.IsFine;
             FineSumTB.Text = currentUser.FineSum.ToString();
 
-            BlockRb.IsChecked = currentUser.UserStatus;
+            BlockCB.IsChecked = !currentUser.UserStatus;
         }
 
         private void Cancel_Click(object sender, RoutedEventArgs e)
         {
             Close();
         }
-
         private void Save_Click(object sender, RoutedEventArgs e)
         {
+            if (string.IsNullOrWhiteSpace(FIOTB.Text) || string.IsNullOrWhiteSpace(LoginTB.Text) ||  string.IsNullOrWhiteSpace(PhoneTB.Text))
+            {
+                MessageBox.Show("Есть пустые поля");
+                return;
+            }
+
+            if (IsFineCB.IsChecked == true)
+            {
+                if (!decimal.TryParse(FineSumTB.Text, out decimal fineSum) || fineSum <= 0)
+                {
+                    System.Windows.MessageBox.Show("Введите корректную сумму штрафа");
+                    return;
+                }
+
+                currentUser.FineSum = fineSum;
+            }
+            else
+            {
+                currentUser.FineSum = 0;
+            }
+
             currentUser.FIO = FIOTB.Text;
             currentUser.Login = LoginTB.Text;
             currentUser.Phone_number = PhoneTB.Text;
 
-            currentUser.UserStatus = BlockRb.IsChecked != true;
-            currentUser.IsFine = IsFineCB.IsChecked == true;
+            currentUser.UserStatus = !(BlockCB.IsChecked ?? false);
 
             if (RoleCB.SelectedValue != null)
                 currentUser.RoleID = (int)RoleCB.SelectedValue;
@@ -83,15 +105,29 @@ namespace ScooterRental.Pages
 
             Core.Context.SaveChanges();
 
-            if (decimal.TryParse(FineSumTB.Text, out decimal fineSum))
-                currentUser.FineSum = fineSum;
-            else
-                currentUser.FineSum = 0;
+            LoadUser();
 
-            Core.Context.SaveChanges();
-
-            MessageBox.Show("Данные пользователя сохранены!");
+            System.Windows.MessageBox.Show("Данные пользователя сохранены!");
             Close();
+        }
+        // проверка ввода телефона
+        private void PhoneTB_PreviewTextInput(object sender, TextCompositionEventArgs e)
+        {
+            e.Handled = !e.Text.All(char.IsDigit);
+        }
+
+        private void PhoneTB_PreviewKeyDown(object sender, KeyEventArgs e)
+        {
+            if (PhoneTB.CaretIndex <= 2 &&
+                (e.Key == Key.Back || e.Key == Key.Delete))
+            {
+                e.Handled = true;
+            }
+        }
+        // проверка ввода фио
+        private void FioTB_PreviewTextInput(object sender, TextCompositionEventArgs e)
+        {
+            e.Handled = !e.Text.All(c => char.IsLetter(c));
         }
 
         public static string GetHash(String password)

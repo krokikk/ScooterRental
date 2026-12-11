@@ -86,6 +86,14 @@ namespace ScooterRental.Pages
                 return;
             }
 
+            if (GetHash(NewPasswordPB.Password) == currentUser.Password)
+            {
+                MessageBox.Show("Новый пароль должен отличаться от старого");
+                NewPasswordPB.Clear();
+                ConfirmPasswordPB.Clear();
+                return ;
+            }
+
             user.Password = GetHash(NewPasswordPB.Password);
             Core.Context.SaveChanges();
             MessageBox.Show("Пароль успешно изменен!");
@@ -95,7 +103,7 @@ namespace ScooterRental.Pages
 
         private void Cancel_Click(object sender, RoutedEventArgs e)
         {
-
+            Close();
         }
 
         public static string GetHash(String password)
