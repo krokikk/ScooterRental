@@ -21,15 +21,30 @@ namespace ScooterRental.Pages
     public partial class RedactWindow : Window
     {
         private User currentUser;
+        private bool isNewUser;
 
         public RedactWindow(User user)
         {
             InitializeComponent();
 
-            if (user == null)
+
+            isNewUser = user == null;
+
+            if (isNewUser)
             {
-                MessageBox.Show("Пользователь не передан!");
-                Close();
+                currentUser = new User();
+
+                DataContext = currentUser;
+
+                RoleCB.ItemsSource = Core.Context.Roles.ToList();
+                SubCB.ItemsSource = Core.Context.Subscription.ToList();
+
+                BlockCB.IsChecked = false;
+                IsFineCB.IsChecked = false;
+                FineSumTB.Text = "0";
+
+                PhoneTB.Text = "+7";
+
                 return;
             }
 
@@ -70,25 +85,47 @@ namespace ScooterRental.Pages
         }
         private void Save_Click(object sender, RoutedEventArgs e)
         {
-            if (string.IsNullOrWhiteSpace(FIOTB.Text) || string.IsNullOrWhiteSpace(LoginTB.Text) ||  string.IsNullOrWhiteSpace(PhoneTB.Text))
+            if (string.IsNullOrWhiteSpace(FIOTB.Text) ||
+                string.IsNullOrWhiteSpace(LoginTB.Text) ||
+                string.IsNullOrWhiteSpace(PhoneTB.Text))
             {
                 MessageBox.Show("Есть пустые поля");
                 return;
             }
 
+            if (isNewUser && string.IsNullOrWhiteSpace(PasswordPB.Password))
+            {
+                MessageBox.Show("Введите пароль!");
+                return;
+            }
+
+            if (isNewUser && AgeDP.SelectedDate == null)
+            {
+                MessageBox.Show("Укажите дату рождения!");
+                return;
+            }
+
+            if (isNewUser && Core.Context.User.Any(u => u.Login == LoginTB.Text))
+            {
+                MessageBox.Show("Такой логин уже существует!");
+                return;
+            }
+
+            if (RoleCB.SelectedValue == null || SubCB.SelectedValue == null)
+            {
+                MessageBox.Show("Выберите роль и подписку!");
+                return;
+            }
+
+            decimal fineSum = 0;
+
             if (IsFineCB.IsChecked == true)
             {
-                if (!decimal.TryParse(FineSumTB.Text, out decimal fineSum) || fineSum <= 0)
+                if (!decimal.TryParse(FineSumTB.Text, out fineSum) || fineSum <= 0)
                 {
-                    System.Windows.MessageBox.Show("Введите корректную сумму штрафа");
+                    MessageBox.Show("Введите корректную сумму штрафа");
                     return;
                 }
-
-                currentUser.FineSum = fineSum;
-            }
-            else
-            {
-                currentUser.FineSum = 0;
             }
 
             currentUser.FIO = FIOTB.Text;
@@ -97,32 +134,33 @@ namespace ScooterRental.Pages
 
             currentUser.UserStatus = !(BlockCB.IsChecked ?? false);
 
-            if (RoleCB.SelectedValue != null)
-                currentUser.RoleID = (int)RoleCB.SelectedValue;
+            currentUser.RoleID = (int)RoleCB.SelectedValue;
+            currentUser.SubID = (int)SubCB.SelectedValue;
 
-            if (SubCB.SelectedValue != null)
-                currentUser.SubID = (int)SubCB.SelectedValue;
+            currentUser.IsFine = IsFineCB.IsChecked == true;
+            currentUser.FineSum = fineSum;
+
+            if (isNewUser)
+            {
+                currentUser.Password = GetHash(PasswordPB.Password);
+                currentUser.Age = AgeDP.SelectedDate.Value;
+
+                Core.Context.User.Add(currentUser);
+            }
 
             Core.Context.SaveChanges();
 
-            LoadUser();
+            MessageBox.Show(isNewUser
+                ? "Пользователь успешно добавлен!"
+                : "Данные пользователя сохранены!");
 
-            System.Windows.MessageBox.Show("Данные пользователя сохранены!");
             Close();
         }
+
         // проверка ввода телефона
         private void PhoneTB_PreviewTextInput(object sender, TextCompositionEventArgs e)
         {
-            e.Handled = !e.Text.All(char.IsDigit);
-        }
-
-        private void PhoneTB_PreviewKeyDown(object sender, KeyEventArgs e)
-        {
-            if (PhoneTB.CaretIndex <= 2 &&
-                (e.Key == Key.Back || e.Key == Key.Delete))
-            {
-                e.Handled = true;
-            }
+            e.Handled = !e.Text.All(c => char.IsDigit(c) || c == '+');
         }
         // проверка ввода фио
         private void FioTB_PreviewTextInput(object sender, TextCompositionEventArgs e)

@@ -138,7 +138,10 @@ namespace ScooterRental.Pages
 
         private void AddButton_Click(object sender, RoutedEventArgs e)
         {
-            
+            RedactWindow window = new RedactWindow(null);
+            window.ShowDialog();
+            LoadUser();
+
         }
     }
 }
