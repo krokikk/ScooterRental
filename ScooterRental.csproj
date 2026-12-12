@@ -98,6 +98,9 @@
     <Compile Include="Pages\DiagrammPage.xaml.cs">
       <DependentUpon>DiagrammPage.xaml</DependentUpon>
     </Compile>
+    <Compile Include="Pages\FinesPage.xaml.cs">
+      <DependentUpon>FinesPage.xaml</DependentUpon>
+    </Compile>
     <Compile Include="Pages\MainPage.xaml.cs">
       <DependentUpon>MainPage.xaml</DependentUpon>
     </Compile>
@@ -128,8 +131,14 @@
     <Compile Include="Pages\ScooterPage.xaml.cs">
       <DependentUpon>ScooterPage.xaml</DependentUpon>
     </Compile>
+    <Compile Include="Pages\SubPage.xaml.cs">
+      <DependentUpon>SubPage.xaml</DependentUpon>
+    </Compile>
     <Compile Include="Pages\WorkerPage.xaml.cs">
       <DependentUpon>WorkerPage.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\WorkWithScooterWindow.xaml.cs">
+      <DependentUpon>WorkWithScooterWindow.xaml</DependentUpon>
     </Compile>
     <Compile Include="Parking.cs">
       <DependentUpon>Model.tt</DependentUpon>
@@ -198,6 +207,10 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
+    <Page Include="Pages\FinesPage.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
     <Page Include="Pages\MainPage.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
@@ -238,7 +251,15 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
+    <Page Include="Pages\SubPage.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
     <Page Include="Pages\WorkerPage.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Pages\WorkWithScooterWindow.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>

@@ -55,7 +55,7 @@ namespace ScooterRental.Pages
             Themes.ChangeTheme();
         }
 
-        private void OpenRentWindow(int vehicleId)
+        private void OpenScooterPage(int vehicleId)
         {
             var vehicle = Core.Context.Vechicles
                 .FirstOrDefault(v => v.ID == vehicleId);
@@ -66,59 +66,59 @@ namespace ScooterRental.Pages
                 return;
             }
 
-            RentWindow window = new RentWindow(vehicle, currentUser);
-            window.ShowDialog();
+            NavigationService.Navigate(new ScooterPage(currentUser, vehicle));
+            
         }
 
         // кнопки самокатов
         private void ChooseClick1(object sender, RoutedEventArgs e)
         {
-            OpenRentWindow(1);
+            OpenScooterPage(1);
         }
 
         private void ChooseClick2(object sender, RoutedEventArgs e)
         {
-            OpenRentWindow(2);
+            OpenScooterPage(2);
         }
 
         private void ChooseClick3(object sender, RoutedEventArgs e)
         {
-            OpenRentWindow(3);
+            OpenScooterPage(3);
         }
 
         private void ChooseClick4(object sender, RoutedEventArgs e)
         {
-            OpenRentWindow(4);
+            OpenScooterPage(4);
         }
 
         private void ChooseClick5(object sender, RoutedEventArgs e)
         {
-            OpenRentWindow(6);
+            OpenScooterPage(6);
         }
 
         private void ChooseClick6(object sender, RoutedEventArgs e)
         {
-            OpenRentWindow(5);
+            OpenScooterPage(5);
         }
 
         private void ChooseClick7(object sender, RoutedEventArgs e)
         {
-            OpenRentWindow(8);
+            OpenScooterPage(8);
         }
 
         private void ChooseClick8(object sender, RoutedEventArgs e)
         {
-            OpenRentWindow(9);
+            OpenScooterPage(9);
         }
 
         private void ChooseClick9(object sender, RoutedEventArgs e)
         {
-            OpenRentWindow(7);
+            OpenScooterPage(7);
         }
 
         private void ChooseClick10(object sender, RoutedEventArgs e)
         {
-            OpenRentWindow(10);
+            OpenScooterPage(10);
         }
 
         // выбор типа транспорта

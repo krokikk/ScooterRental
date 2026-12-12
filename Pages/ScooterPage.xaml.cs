@@ -12,17 +12,81 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+using System.Data.Entity;
 
 namespace ScooterRental.Pages
 {
     /// <summary>
     /// Логика взаимодействия для TripPage.xaml
     /// </summary>
-    public partial class TripPage : Page
+    public partial class ScooterPage : Page
     {
-        public TripPage()
+        public User currentUser;
+        public Vechicles currentVechicle;
+        public ScooterPage(User user, Vechicles vechicles)
         {
             InitializeComponent();
+
+            currentUser = user;
+
+            if (vechicles == null)
+            {
+                MessageBox.Show("Транспорт не передан!");
+                return;
+            }
+
+            currentVechicle = Core.Context.Vechicles.Include("Vechicles_Types").Include("Parking").FirstOrDefault(v => v.ID == vechicles.ID);
+
+            if (currentVechicle == null)
+            {
+                MessageBox.Show("Транспорт не найден в базе!");
+                return;
+            }
+
+            if (currentUser.RoleID == 3)
+            {
+                WorkBT.Visibility = Visibility.Visible;
+            }
+            else
+            {
+                WorkBT.Visibility = Visibility.Collapsed;
+            }
+
+            LoadVehicleInfo();
+        }
+
+            private void LoadVehicleInfo()
+        {
+            VehicleNameTB.Text = "Транспорт №" + currentVechicle.ID;
+            VehicleTypeTB.Text = currentVechicle.Vechicles_Types?.Type_name ?? "Тип не найден";
+
+            RatingTB.Text = currentVechicle.Rating.ToString("0.0") + " ★";
+            EnergyTB.Text = currentVechicle.Energy + "%";
+            ParkingTB.Text = currentVechicle.Parking?.Name ?? "Парковка не найдена";
+            StatusTB.Text = currentVechicle.Status ? "Активен" : "Неактивен";
+
+        }
+        
+
+        // Начало поездки
+        private void StartRideButton_Click(object sender, RoutedEventArgs e)
+        {
+            RentWindow window = new RentWindow(currentVechicle, currentUser);
+            window.ShowDialog();
+
+            LoadVehicleInfo();
+        }
+
+        private void CloseButton_Click(object sender, RoutedEventArgs e)
+        {
+            if (NavigationService.CanGoBack)
+                NavigationService.GoBack();
+        }
+
+        private void WorkButton_Click(object sender, RoutedEventArgs e)
+        {
+            Window window = new WorkWithScooterWindow(currentUser, currentVechicle);
+            window.Show();
         }
     }
 }
