@@ -143,5 +143,6 @@ namespace ScooterRental.Pages
             LoadUser();
 
         }
+
     }
 }

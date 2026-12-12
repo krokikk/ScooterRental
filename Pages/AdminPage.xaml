@@ -77,12 +77,14 @@
                                     <TextBlock Text="{Binding  Vechicles.Vechicles_Types.Type_name, StringFormat=Транспорт: {0}}"/>
                                     <TextBlock Text="{Binding Text}" TextWrapping="Wrap"/>
                                     <TextBlock Text="{Binding Rate, StringFormat=Оценка: {0}}"/>
-                                    <Button Content="Ответить" Height="20" Width="100" HorizontalAlignment="Left" ToolTip="Ответить на отзыв"/>
                                 </StackPanel>
                                 
                             </DataTemplate>
                         </ListBox.ItemTemplate>
                     </ListBox>
+                </TabItem>
+                <TabItem Header="Обратная связь" RenderTransformOrigin="4.912,15.416">
+                    <StackPanel/>
                 </TabItem>
             </TabControl>
         </Border>

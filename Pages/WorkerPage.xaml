@@ -11,15 +11,15 @@
 
     <Grid>
         <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="12*"/>
-            <ColumnDefinition Width="20*"/>
+            <ColumnDefinition Width="auto"/>
+            <ColumnDefinition Width="*"/>
         </Grid.ColumnDefinitions>
-        <Border x:Name="BorderAuth" Width="300" Style="{DynamicResource StackBorder}" Grid.Row="1" Background="#f59c6a" Margin="10">
+        <Border x:Name="BorderAuth" Width="330" Style="{DynamicResource StackBorder2}" Grid.Row="1" Margin="10">
             <StackPanel Grid.Column="0">
                 <StackPanel Orientation="Horizontal">
                     <Button Content="⮜" Margin="10" FontSize="18" Padding="0" Height="35" Width="35" Click="BackButton_Click"/>
                     <TextBlock Text="Профиль" Margin="10" Style="{DynamicResource TextOutBorder2}"/>
-                    <Button x:Name="ChangeStyle" Click="ChangeTheme_Click" Content="Сменить тему" Height="35" Margin="10" ToolTip="Смена темы приложения"/>
+                    <Button x:Name="ChangeStyle" Click="ChangeTheme_Click" Content="Сменить тему" Height="35" Margin="10" ToolTip="Смена темы приложения" Padding="5"/>
                 </StackPanel>
 
                 <StackPanel>
@@ -39,12 +39,52 @@
                         <TextBlock Text="Роль: " Style="{DynamicResource Text}"/>
                         <TextBlock Text="{Binding Roles.Name}" Style="{DynamicResource Text}"/>
                     </StackPanel>
-
-                    <Button  Content="Выйти из аккаунта" Margin="0,270,0,0" Click="LeaveButton_Click" Width="200"/>
+                    <Button Content="Сменить пароль" Width="200" Margin="0,230,0,0" Click="PassButton_Click" ToolTip="Переход к смене пароля"/>
+                    <Button  Content="Выйти из аккаунта" Margin="10" Click="LeaveButton_Click" Width="200"/>
 
 
                 </StackPanel>
             </StackPanel>
         </Border>
+        <TabControl Grid.Column="1" Margin="10">
+            <TabItem Header="История поездок">
+                <StackPanel>
+                    <TextBlock Text="История поездок" Style="{DynamicResource TextOutBorder2}" Margin="10"/>
+                    <Border Style="{DynamicResource Border2}" Margin="7">
+                        <ListBox Grid.Column="1" x:Name="TripsLB" d:ItemsSource="{d:SampleData ItemCount=5}">
+                            <ListBox.ItemTemplate>
+                                <DataTemplate>
+                                    <StackPanel>
+                                        <TextBlock Text="{Binding Vechicles.Vechicles_Types.Type_name, StringFormat= Тип транспорта: {0}}"/>
+                                        <TextBlock Text="{Binding Start_time, StringFormat=Начало поездки: {0:HH:mm}}"/>
+                                        <TextBlock Text="{Binding End_time, StringFormat= Окончание поездки: {0:HH:mm}}"/>
+                                        <TextBlock Text="{Binding Sum, StringFormat= Стоимость: {0}}"/>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+                    </Border>
+                </StackPanel>
+            </TabItem>
+            <TabItem Header="История обслуживания">
+                <StackPanel>
+                    <TextBlock Text="Обслуживание самокатов" Style="{DynamicResource TextOutBorder2}" Margin="10"/>
+                    <Border Style="{DynamicResource Border2}" Margin="7">
+                        <ListBox Grid.Column="1" x:Name="WorkLB" d:ItemsSource="{d:SampleData ItemCount=5}">
+                            <ListBox.ItemTemplate>
+                                <DataTemplate>
+                                    <StackPanel>
+                                        <TextBlock Text="{Binding Vechicles.Vechicles_Types.Type_name, StringFormat= Тип транспорта: {0}}"/>
+                                        <TextBlock Text="{Binding Start_time, StringFormat=Начало обслуживания: {0:HH:mm}}"/>
+                                        <TextBlock Text="{Binding End_time, StringFormat= Окончание обслуживания: {0:HH:mm}}"/>
+                                        <TextBlock Text="{Binding TypeOfMaintenance.Name, StringFormat= Тип обслуживания: {0}}"/>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+                    </Border>
+                </StackPanel>
+            </TabItem>
+        </TabControl>
     </Grid>
 </Page>

@@ -5,147 +5,37 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:ScooterRental.Pages"
         mc:Ignorable="d"
-        Title="ReviewWindow" Height="450" Width="800">
+        Title="Отзыв о поездке" Height="600" Width="600">
     <Grid Margin="20">
-        <Grid.RowDefinitions>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="*"/>
-        </Grid.RowDefinitions>
+        <TextBlock Text="Оставить отзыв" Style="{StaticResource TextOutBorder2}" Margin="10" HorizontalAlignment="Center"/>
 
-        <!-- Заголовок -->
-        <TextBlock x:Name="PageTitle"
-                   Grid.Row="0"
-                   Text="Оставить отзыв"
-                   Style="{StaticResource TextOutBorder2}"
-                   Margin="0,10,0,5"/>
-
-        <!-- Основная область -->
-        <Border Grid.Row="1"
-                Style="{StaticResource StackBorder}"
-                Padding="15"
-                Margin="0,10,0,10"
-                HorizontalAlignment="Center"
-                VerticalAlignment="Top"
-                Width="520">
-
-            <ScrollViewer VerticalScrollBarVisibility="Auto"
-                          HorizontalScrollBarVisibility="Disabled">
-
-                <StackPanel>
-
-                    <!-- Описание -->
-                    <TextBlock x:Name="PageDescription"
-                               Text="Поделитесь впечатлениями о поездке"
-                               Style="{StaticResource Text}"
-                               FontSize="14"
-                               TextWrapping="Wrap"
-                               HorizontalAlignment="Center"
-                               Margin="5,5,5,20"/>
-
-                    <!-- ОТЗЫВ О ПОЕЗДКЕ -->
-                    <StackPanel x:Name="TripReviewPanel"
-                                Visibility="Collapsed">
-
-                        <Border Style="{StaticResource Border2}"
-                                Margin="0,0,0,15"
-                                Padding="10">
-
-                            <StackPanel>
-                                <TextBlock Text="Оценка поездки"
-                                           Style="{StaticResource TextOutBorder2}"
-                                           FontSize="20"
-                                           Margin="0,0,0,10"/>
-
-                                <TextBlock Text="Как прошла ваша поездка?"
-                                           Style="{StaticResource Text2}"/>
-
-                                <ComboBox x:Name="TripRatingCB"
-                                          SelectedIndex="4"
-                                          Margin="3"
-                                          Height="30"
-                                          FontFamily="Comic Sans MS"
-                                          Background="#f5e6d6"
-                                          Foreground="#6b1e2a">
-
-                                    <ComboBoxItem Content="1 — Очень плохо"/>
-                                    <ComboBoxItem Content="2 — Плохо"/>
-                                    <ComboBoxItem Content="3 — Нормально"/>
-                                    <ComboBoxItem Content="4 — Хорошо"/>
-                                    <ComboBoxItem Content="5 — Отлично"/>
-                                </ComboBox>
-                            </StackPanel>
-                        </Border>
-
-                        <Border Style="{StaticResource Border2}"
-                                Margin="0,0,0,15"
-                                Padding="10">
-
-                            <StackPanel>
-                                <TextBlock Text="Оценка самоката"
-                                           Style="{StaticResource TextOutBorder2}"
-                                           FontSize="20"
-                                           Margin="0,0,0,10"/>
-
-                                <TextBlock Text="Оцените состояние и удобство самоката"
+        <Border Grid.Row="1" Style="{StaticResource StackBorder}" Padding="15" Margin="10" HorizontalAlignment="Center" VerticalAlignment="Center" Width="500">
+            <StackPanel>
+                <TextBlock Text="Поделитесь впечатлениями о поездке" Style="{StaticResource Text}" FontSize="14" HorizontalAlignment="Center" Margin="10"/>
+                <StackPanel x:Name="TripReviewPanel" Visibility="Visible">
+                    <Border Style="{StaticResource Border2}" Margin="5" Padding="10">
+                        <StackPanel>
+                            <TextBlock Text="Оценка самоката" Style="{StaticResource TextOutBorder2}" FontSize="20" Margin="5"/>
+                            <TextBlock Text="Оцените состояние и удобство самоката"
                                            Style="{StaticResource Text2}"
                                            TextWrapping="Wrap"/>
-
-                                <ComboBox x:Name="ScooterRatingCB"
-                                          SelectedIndex="4"
-                                          Margin="3"
-                                          Height="30"
-                                          FontFamily="Comic Sans MS"
-                                          Background="#f5e6d6"
-                                          Foreground="#6b1e2a">
-
-                                    <ComboBoxItem Content="1 — Очень плохо"/>
-                                    <ComboBoxItem Content="2 — Плохо"/>
-                                    <ComboBoxItem Content="3 — Нормально"/>
-                                    <ComboBoxItem Content="4 — Хорошо"/>
-                                    <ComboBoxItem Content="5 — Отлично"/>
-                                </ComboBox>
-                            </StackPanel>
-                        </Border>
-
-                        <TextBlock Text="Комментарий о поездке"
-                                   Style="{StaticResource TextOutBorder}"
-                                   Margin="0,5,0,5"/>
-
-                        <TextBox x:Name="TripCommentTB"
-                                 Height="110"
-                                 MinHeight="110"
-                                 AcceptsReturn="True"
-                                 TextWrapping="Wrap"
-                                 VerticalContentAlignment="Top"
-                                 VerticalScrollBarVisibility="Auto"
-                                 MaxLength="1000"
-                                 ToolTip="Напишите свой отзыв"/>
-
-                    </StackPanel>
-
-                    <!-- КНОПКИ -->
-                    <StackPanel Orientation="Horizontal"
-                                HorizontalAlignment="Center"
-                                Margin="0,20,0,5">
-
-                        <Button x:Name="SendButton"
-                                Content="Отправить"
-                                Width="150"
-                                Height="35"
-                                Margin="5"
-                                Click="SendButton_Click"/>
-
-                        <Button Content="Назад"
-                                Style="{StaticResource ReverseButton}"
-                                Width="100"
-                                Height="35"
-                                Margin="5"
-                                Click="BackButton_Click"/>
-
-                    </StackPanel>
-
+                            <ComboBox x:Name="ScooterRatingCB" SelectedIndex="4" Margin="3">
+                                <ComboBoxItem Content="1 — Очень плохо"/>
+                                <ComboBoxItem Content="2 — Плохо"/>
+                                <ComboBoxItem Content="3 — Нормально"/>
+                                <ComboBoxItem Content="4 — Хорошо"/>
+                                <ComboBoxItem Content="5 — Отлично"/>
+                            </ComboBox>
+                        </StackPanel>
+                    </Border>
+                    <TextBlock Text="Комментарий о поездке" Style="{StaticResource TextOutBorder}" Margin="5"/>
+                    <TextBox x:Name="TripCommentTB" Height="110" AcceptsReturn="True" TextWrapping="Wrap" VerticalContentAlignment="Top" VerticalScrollBarVisibility="Auto" MaxLength="1000" ToolTip="Напишите свой отзыв"/>
                 </StackPanel>
-            </ScrollViewer>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="10">
+                    <Button x:Name="SendButton" Content="Отправить" Width="150" Height="35" Margin="5" Click="SendButton_Click"/>
+                    <Button Content="Отмена" Style="{StaticResource ReverseButton}" Width="100" Height="35" Margin="5" Click="BackButton_Click"/>
+                    </StackPanel>
+                </StackPanel>
         </Border>
     </Grid>
 </Window>

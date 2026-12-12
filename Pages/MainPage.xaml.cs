@@ -55,71 +55,70 @@ namespace ScooterRental.Pages
             Themes.ChangeTheme();
         }
 
+        private void OpenRentWindow(int vehicleId)
+        {
+            var vehicle = Core.Context.Vechicles
+                .FirstOrDefault(v => v.ID == vehicleId);
+
+            if (vehicle == null)
+            {
+                MessageBox.Show("Транспорт не найден!");
+                return;
+            }
+
+            RentWindow window = new RentWindow(vehicle, currentUser);
+            window.ShowDialog();
+        }
+
         // кнопки самокатов
         private void ChooseClick1(object sender, RoutedEventArgs e)
         {
-            var scooter1 = Core.Context.Vechicles.FirstOrDefault(u => u.ID == 1);
-            RentWindow window = new RentWindow(scooter1);
-            window.Show();
+            OpenRentWindow(1);
         }
 
         private void ChooseClick2(object sender, RoutedEventArgs e)
         {
-            var bike1 = Core.Context.Vechicles.FirstOrDefault(u => u.ID == 2);
-            RentWindow window = new RentWindow(bike1);
-            window.Show();
+            OpenRentWindow(2);
         }
 
         private void ChooseClick3(object sender, RoutedEventArgs e)
         {
-            var scooter2 = Core.Context.Vechicles.FirstOrDefault(u => u.ID == 3);
-            RentWindow window = new RentWindow(scooter2);
-            window.Show();
+            OpenRentWindow(3);
         }
 
         private void ChooseClick4(object sender, RoutedEventArgs e)
         {
-            var scooter3 = Core.Context.Vechicles.FirstOrDefault(u => u.ID == 4);
-            RentWindow window = new RentWindow(scooter3);
-            window.Show();
+            OpenRentWindow(4);
         }
+
         private void ChooseClick5(object sender, RoutedEventArgs e)
         {
-            var bike2 = Core.Context.Vechicles.FirstOrDefault(u => u.ID == 6);
-            RentWindow window = new RentWindow(bike2);
-            window.Show();
+            OpenRentWindow(6);
         }
+
         private void ChooseClick6(object sender, RoutedEventArgs e)
         {
-            var scooter4 = Core.Context.Vechicles.FirstOrDefault(u => u.ID == 5);
-            RentWindow window = new RentWindow(scooter4);
-            window.Show();
+            OpenRentWindow(5);
         }
 
         private void ChooseClick7(object sender, RoutedEventArgs e)
         {
-            var scooter2 = Core.Context.Vechicles.FirstOrDefault(u => u.ID == 8);
-            RentWindow window = new RentWindow(scooter2);
-            window.Show();
+            OpenRentWindow(8);
         }
 
         private void ChooseClick8(object sender, RoutedEventArgs e)
         {
-            var scooter3 = Core.Context.Vechicles.FirstOrDefault(u => u.ID == 9);
-            RentWindow window = new RentWindow(scooter3);
-            window.Show();
+            OpenRentWindow(9);
         }
+
         private void ChooseClick9(object sender, RoutedEventArgs e)
         {
-            var bike2 = Core.Context.Vechicles.FirstOrDefault(u => u.ID == 7);
-            RentWindow window = new RentWindow(bike2);
-            window.Show();
+            OpenRentWindow(7);
         }
+
         private void ChooseClick10(object sender, RoutedEventArgs e)
         {
-            var scooter4 = Core.Context.Vechicles.FirstOrDefault(u => u.ID == 10);
-            RentWindow window = new RentWindow(scooter4);
-            window.Show();
+            OpenRentWindow(10);
         }
 
         // выбор типа транспорта
@@ -177,7 +176,12 @@ namespace ScooterRental.Pages
 
         private void ExitButton_Click(object sender, RoutedEventArgs e)
         {
-            NavigationService.Navigate(new AuthPage());
+            MessageBoxResult result = MessageBox.Show("Вы действительно хотите выйти?", "Подтверждение выхода", MessageBoxButton.YesNo, MessageBoxImage.Question);
+
+            if (result == MessageBoxResult.Yes)
+            {
+                NavigationService.Navigate(new AuthPage());
+            }
         }
     }
 }

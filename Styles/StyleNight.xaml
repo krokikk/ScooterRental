@@ -17,6 +17,14 @@
         <Setter Property="CornerRadius" Value="8"/>
     </Style>
 
+
+    <Style TargetType="Border" x:Key="StackBorder2">
+        <Setter Property="Background" Value="#6DAE81"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="Padding" Value="3"/>
+        <Setter Property="CornerRadius" Value="8"/>
+    </Style>
+
     <Style TargetType="Border" x:Key="Border2">
         <Setter Property="Background" Value="#e5ded2"/>
         <Setter Property="BorderThickness" Value="0"/>

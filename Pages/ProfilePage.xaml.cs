@@ -37,13 +37,15 @@ namespace ScooterRental.Pages
             }
         }
 
+
         private void LoadUser()
         {
-            var user = Core.Context.User.FirstOrDefault(u => u.Login == currentUser.Login);
+            var user = Core.Context.User.FirstOrDefault(u => u.ID == currentUser.ID);
             DataContext = user;
 
-            TripsLB.ItemsSource = Core.Context.Rentals.Include("Vechicles").Where(u => u.ID == currentUser.ID).ToList();
+            TripsLB.ItemsSource = Core.Context.Rentals.Include("Vechicles").Include("Vechicles.Vechicles_Types").Where(r => r.UserID == currentUser.ID).OrderByDescending(r => r.Start_time).ToList();
         }
+
 
         private void ButtonSub_Click(object sender, RoutedEventArgs e)
         {
@@ -84,5 +86,6 @@ namespace ScooterRental.Pages
             Window window = new PasswordWindow(currentUser);
             window.Show();
         }
+
     }
 }

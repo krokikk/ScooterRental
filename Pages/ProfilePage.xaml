@@ -57,17 +57,17 @@
                 <TextBlock Text="История поездок" Style="{DynamicResource TextOutBorder2}" Margin="10"/>
                 <Border Style="{DynamicResource Border2}" Margin="7">
                     <ListBox Grid.Column="1" x:Name="TripsLB" d:ItemsSource="{d:SampleData ItemCount=5}">
-                    <ListBox.ItemTemplate>
-                        <DataTemplate>
-                            <StackPanel>
-                                <TextBlock Text="{Binding Vechicles.Vechicles_Types.Type_name, StringFormat= Тип транспорта: {0}}"/>
-                                <TextBlock Text="{Binding Start_time, StringFormat=Начало поездки: {0:HH:mm}}"/>
-                                <TextBlock Text="{Binding End_time, StringFormat= Окончание поездки: {0:HH:mm}}"/>
-                                <TextBlock Text="{Binding Sum, StringFormat= Стоимость: {0}}"/>
-                            </StackPanel>
-                        </DataTemplate>
-                    </ListBox.ItemTemplate>
-                </ListBox>
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <StackPanel>
+                                    <TextBlock Text="{Binding Vechicles.Vechicles_Types.Type_name, StringFormat= Тип транспорта: {0}}"/>
+                                    <TextBlock Text="{Binding Start_time, StringFormat=Начало поездки: {0:HH:mm}}"/>
+                                    <TextBlock Text="{Binding End_time, StringFormat= Окончание поездки: {0:HH:mm}}"/>
+                                    <TextBlock Text="{Binding Sum, StringFormat= Стоимость: {0}}"/>
+                                </StackPanel>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
                 </Border>
             </StackPanel>
         </Border>

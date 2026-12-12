@@ -125,8 +125,8 @@
     <Compile Include="Pages\ReviewWindow.xaml.cs">
       <DependentUpon>ReviewWindow.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Pages\TripPage.xaml.cs">
-      <DependentUpon>TripPage.xaml</DependentUpon>
+    <Compile Include="Pages\ScooterPage.xaml.cs">
+      <DependentUpon>ScooterPage.xaml</DependentUpon>
     </Compile>
     <Compile Include="Pages\WorkerPage.xaml.cs">
       <DependentUpon>WorkerPage.xaml</DependentUpon>
@@ -234,7 +234,7 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="Pages\TripPage.xaml">
+    <Page Include="Pages\ScooterPage.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>

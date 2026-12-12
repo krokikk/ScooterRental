@@ -27,6 +27,7 @@ namespace ScooterRental.Pages
             InitializeComponent();
             currentUser = user;
             LoadUser();
+            LoadWork();
 
         }
 
@@ -34,6 +35,18 @@ namespace ScooterRental.Pages
         {
             var user = Core.Context.User.FirstOrDefault(u => u.Login == currentUser.Login);
             DataContext = user;
+
+            TripsLB.ItemsSource = Core.Context.Rentals.Include("Vechicles").Include("Vechicles.Vechicles_Types").Where(r => r.UserID == currentUser.ID).OrderByDescending(r => r.Start_time).ToList();
+
+        }
+
+        private void LoadWork()
+        {
+            var user = Core.Context.User.FirstOrDefault(u => u.ID == currentUser.ID);
+            DataContext = user;
+
+            WorkLB.ItemsSource = Core.Context.Maintenance.Include("Vechicles").Include("Vechicles.Vechicles_Types").Include("TypeOfMaintenance")
+                .Where(m => m.UserID == currentUser.ID).OrderByDescending(r => r.Start_time).ToList();
         }
 
         private void BackButton_Click(object sender, RoutedEventArgs e)
@@ -54,6 +67,12 @@ namespace ScooterRental.Pages
         private void ChangeTheme_Click(object sender, RoutedEventArgs e)
         {
             Themes.ChangeTheme();
+        }
+
+        private void PassButton_Click(object sender, RoutedEventArgs e)
+        {
+            Window window = new PasswordWindow(currentUser);
+            window.Show();
         }
     }
 }
