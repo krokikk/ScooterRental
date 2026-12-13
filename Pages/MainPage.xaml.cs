@@ -1,4 +1,6 @@
-﻿using ScooterRental.Classes;
+﻿using Mapsui.UI.Wpf;
+using Mapsui.Utilities;
+using ScooterRental.Classes;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -13,7 +15,17 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
-using System.Windows.Shapes;
+using Mapsui.Projection;
+
+using Mapsui.Layers;
+using Mapsui.Providers;
+using Mapsui.Geometries;
+using Mapsui.Styles;
+using System.Data.Entity;
+using System.IO;
+using System.Windows.Threading;
+using Mapsui.Extensions;
+
 
 namespace ScooterRental.Pages
 {
@@ -24,13 +36,158 @@ namespace ScooterRental.Pages
     {
         private User currentUser;
 
+        private MapControl mapControl;
+        private DispatcherTimer mapTimer;
+
+        private class VehicleMarker
+        {
+            public Button Button { get; set; }
+            public double X { get; set; }
+            public double Y { get; set; }
+            public string TypeName { get; set; }
+
+            public int Position { get; set; }
+            public int Total { get; set; }
+        }
+
+        private List<VehicleMarker> vehicleMarkers = new List<VehicleMarker>();
+
+
         public MainPage(User user)
         {
             InitializeComponent();
+
+            Unloaded += (s, e) =>
+            {
+                StopMapTimer();
+            };
+            Loaded += (s, e) =>
+            {
+                if (mapTimer != null)
+                {
+                    mapTimer.Start();
+                }      
+            };
             currentUser = user;
 
-            
+            mapControl = new MapControl();
+            var map = new Mapsui.Map();
+
+            // Загружаем карту
+            map.Layers.Add(OpenStreetMap.CreateTileLayer());
+            mapControl.Map = map;
+
+            var scooterImage = new BitmapImage(new Uri("pack://application:,,,/Images/scooter.png"));
+
+            var bikeImage = new BitmapImage( new Uri("pack://application:,,,/Images/bike.png"));
+
+            var vehicles = Core.Context.Vechicles.Include("Parking").Include("Vechicles_Types").ToList();
+
+            foreach (var vehicle in vehicles)
+            {
+                var groups = vehicleMarkers.GroupBy(m => new
+                {
+                    m.X,
+                    m.Y
+                });
+
+                foreach (var group in groups)
+                {
+                    int total = group.Count();
+                    int position = 0;
+
+                    foreach (var marker in group)
+                    {
+                        marker.Position = position;
+                        marker.Total = total;
+                        position++;
+                    }
+                }
+                if (vehicle.Parking == null ||
+                    !vehicle.Parking.Latitude.HasValue ||
+                    !vehicle.Parking.Longitude.HasValue)
+                    continue;
+
+                string typeName = vehicle.Vechicles_Types?.Type_name ?? "";
+
+                ImageSource imageSource = null;
+
+                if (typeName.IndexOf("самокат",
+                    StringComparison.OrdinalIgnoreCase) >= 0)
+                {
+                    imageSource = scooterImage;
+                }
+                else if (typeName.IndexOf("велосипед",
+                    StringComparison.OrdinalIgnoreCase) >= 0)
+                {
+                    imageSource = bikeImage;
+                }
+
+                if (imageSource == null)
+                    continue;
+
+                var point = SphericalMercator.FromLonLat((double)vehicle.Parking.Longitude.Value, (double)vehicle.Parking.Latitude.Value);
+
+                var image = new Image
+                {
+                    Source = imageSource,
+                    Width = 30,
+                    Stretch = Stretch.Uniform
+                };
+
+                var button = new Button
+                {
+                    Content = image,
+                    Width = 30,
+                    Padding = new Thickness(2),
+                    Background = Brushes.Transparent,
+                    BorderThickness = new Thickness(0),
+                    ToolTip = typeName + " №" + vehicle.ID,
+                    Cursor = System.Windows.Input.Cursors.Hand
+                };
+
+                int vehicleId = vehicle.ID;
+
+                button.Click += (s, e) =>
+                {
+                    OpenScooterPage(vehicleId);
+                };
+
+                MapOverlay.Children.Add(button);
+
+                vehicleMarkers.Add(new VehicleMarker
+                {
+                    Button = button,
+                    X = point.X,
+                    Y = point.Y,
+                    TypeName = typeName
+                });
+            }
+
+            // Центрируем карту
+            var center = SphericalMercator.FromLonLat(37.500342, 55.849640);
+
+            mapControl.Loaded += (s, e) =>
+            {
+                mapControl.Navigator.NavigateTo(center, 3, 0);
+
+                Dispatcher.BeginInvoke(new Action(UpdateVehicleButtonPositions));
+            };
+
+            mapTimer = new DispatcherTimer();
+            mapTimer.Interval = TimeSpan.FromMilliseconds(100);
+
+            mapTimer.Tick += (s, e) =>
+            {
+                UpdateVehicleButtonPositions();
+            };
+
+            mapTimer.Start();
+
+            MapHost.Children.Add(mapControl);
         }
+
+
 
         // переход на страницу профиля
         private void ProfileClick(object sender, RoutedEventArgs e)
@@ -68,6 +225,51 @@ namespace ScooterRental.Pages
 
             NavigationService.Navigate(new ScooterPage(currentUser, vehicle));
             
+        }
+
+
+        private void UpdateVehicleButtonPositions()
+        {
+            if (mapControl == null ||
+                MapOverlay.ActualWidth == 0 ||
+                MapOverlay.ActualHeight == 0)
+                return;
+
+            var viewport = mapControl.Viewport;
+
+            double centerX = viewport.Center.X;
+            double centerY = viewport.Center.Y;
+            double resolution = viewport.Resolution;
+
+
+            foreach (var marker in vehicleMarkers)
+            {
+                double x = (marker.X - centerX) / resolution
+                           + viewport.Width / 2;
+
+                double y = (centerY - marker.Y) / resolution
+                           + viewport.Height / 2;
+
+                if (marker.Total > 1)
+                {
+                    double radius = 35;
+
+                    double angle = 2 * Math.PI * marker.Position / marker.Total;
+
+                    x += radius * Math.Cos(angle);
+                    y += radius * Math.Sin(angle);
+                }
+
+                Canvas.SetLeft( marker.Button, x - marker.Button.Width / 2);
+
+                Canvas.SetTop( marker.Button, y - marker.Button.Height / 2);
+
+                marker.Button.Visibility =
+                    x >= -50 &&
+                    y >= -50 &&
+                    x <= MapOverlay.ActualWidth + 50 &&
+                    y <= MapOverlay.ActualHeight + 50 ? Visibility.Visible : Visibility.Collapsed;
+            }
         }
 
         // кнопки самокатов
@@ -122,56 +324,50 @@ namespace ScooterRental.Pages
         }
 
         // выбор типа транспорта
-        private void ChooseCB_SelectionChanged(object sender, SelectionChangedEventArgs e)
+
+        private void ChooseCB_SelectionChanged(
+            object sender, SelectionChangedEventArgs e)
         {
             if (ChooseCB.SelectedItem == null)
                 return;
 
-            string selectedType = (ChooseCB.SelectedItem as ComboBoxItem)?.Content.ToString();
+            string selectedType =
+                (ChooseCB.SelectedItem as ComboBoxItem)?.Content.ToString();
 
-            if (selectedType == "Все")
+            foreach (var marker in vehicleMarkers)
             {
-                Scooter1.Visibility = Visibility.Visible;
-                Scooter2.Visibility = Visibility.Visible;
-                Scooter3.Visibility = Visibility.Visible;
-                Scooter4.Visibility = Visibility.Visible;
-                Scooter5.Visibility = Visibility.Visible;
-                Scooter6.Visibility = Visibility.Visible;
-
-                Bike1.Visibility = Visibility.Visible;
-                Bike2.Visibility = Visibility.Visible;
-                Bike3.Visibility = Visibility.Visible;
-                Bike4.Visibility = Visibility.Visible;
+                if (selectedType == "Все")
+                {
+                    marker.Button.Visibility = Visibility.Visible;
+                }
+                else if (selectedType == "Электросамокаты")
+                {
+                    marker.Button.Visibility =
+                        marker.TypeName.IndexOf("самокат",
+                        StringComparison.OrdinalIgnoreCase) >= 0
+                            ? Visibility.Visible
+                            : Visibility.Collapsed;
+                }
+                else if (selectedType == "Электровелосипеды")
+                {
+                    marker.Button.Visibility =
+                        marker.TypeName.IndexOf("велосипед",
+                        StringComparison.OrdinalIgnoreCase) >= 0
+                            ? Visibility.Visible
+                            : Visibility.Collapsed;
+                }
             }
-            else if (selectedType == "Электросамокаты")
+
+            UpdateVehicleButtonPositions();
+        }
+
+        private void StopMapTimer()
+        {
+            if (mapTimer != null)
             {
-                Scooter1.Visibility = Visibility.Visible;
-                Scooter2.Visibility = Visibility.Visible;
-                Scooter3.Visibility = Visibility.Visible;
-                Scooter4.Visibility = Visibility.Visible;
-                Scooter5.Visibility = Visibility.Visible;
-                Scooter6.Visibility = Visibility.Visible;
-
-                Bike1.Visibility = Visibility.Collapsed;
-                Bike2.Visibility = Visibility.Collapsed;
-                Bike3.Visibility = Visibility.Collapsed;
-                Bike4.Visibility = Visibility.Collapsed;
+                mapTimer.Stop();
+                mapTimer = null;
             }
-            else if (selectedType == "Электровелосипеды")
-            {
-                Scooter1.Visibility = Visibility.Collapsed;
-                Scooter2.Visibility = Visibility.Collapsed;
-                Scooter3.Visibility = Visibility.Collapsed;
-                Scooter4.Visibility = Visibility.Collapsed;
-                Scooter5.Visibility = Visibility.Collapsed;
-                Scooter6.Visibility = Visibility.Collapsed;
-
-                Bike1.Visibility = Visibility.Visible;
-                Bike2.Visibility = Visibility.Visible;
-                Bike3.Visibility = Visibility.Visible;
-                Bike4.Visibility = Visibility.Visible;
-            }
-        
         }
 
         private void ExitButton_Click(object sender, RoutedEventArgs e)

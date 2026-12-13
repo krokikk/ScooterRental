@@ -24,6 +24,8 @@
           <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
           <Property Name="Name" Type="nvarchar" MaxLength="255" Nullable="false" />
           <Property Name="Addres" Type="nvarchar" MaxLength="255" Nullable="false" />
+          <Property Name="Latitude" Type="decimal" Precision="10" Scale="7" />
+          <Property Name="Longitude" Type="decimal" Precision="10" Scale="7" />
         </EntityType>
         <EntityType Name="Rentals">
           <Key>
@@ -422,6 +424,8 @@
           <Property Name="Name" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
           <Property Name="Addres" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
           <NavigationProperty Name="Vechicles" Relationship="Self.FK__Vechicles__Parki__5629CD9C" FromRole="Parking" ToRole="Vechicles" />
+          <Property Name="Latitude" Type="Decimal" Precision="10" Scale="7" />
+          <Property Name="Longitude" Type="Decimal" Precision="10" Scale="7" />
         </EntityType>
         <EntityType Name="Rentals">
           <Key>
@@ -839,6 +843,8 @@
           <EntitySetMapping Name="Parking">
             <EntityTypeMapping TypeName="ScooterRentalModel.Parking">
               <MappingFragment StoreEntitySet="Parking">
+                <ScalarProperty Name="Longitude" ColumnName="Longitude" />
+                <ScalarProperty Name="Latitude" ColumnName="Latitude" />
                 <ScalarProperty Name="ID" ColumnName="ID" />
                 <ScalarProperty Name="Name" ColumnName="Name" />
                 <ScalarProperty Name="Addres" ColumnName="Addres" />

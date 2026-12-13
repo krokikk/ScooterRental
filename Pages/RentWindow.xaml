@@ -13,7 +13,6 @@
                 <StackPanel>
                     <TextBlock Text="Время поездки" Style="{DynamicResource TextOutBorder}"/>
                     <TextBlock x:Name="TimerTB" Text="00:00:00" Style="{DynamicResource TextOutBorder2}" FontSize="38" Margin="10"/>
-                    <Separator/>
                     <TextBlock Text="Текущая стоимость" Style="{DynamicResource TextOutBorder}" Margin="10"/>
                     <TextBlock x:Name="SumTB" Text="0,00 ₽" Style="{DynamicResource TextOutBorder2}" FontSize="38"/>
                     <TextBlock x:Name="TariffTB" Text="Тариф:" Style="{DynamicResource Text2}" HorizontalAlignment="Center" Margin="10"/>

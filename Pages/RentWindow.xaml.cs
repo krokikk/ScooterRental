@@ -30,6 +30,7 @@ namespace ScooterRental.Pages
         private DateTime startTime;
 
         private bool isFinished = false;
+        private int appliedEnergyLoss = 0;
 
         public RentWindow(Vechicles vehicle, User user)
         {
@@ -52,6 +53,34 @@ namespace ScooterRental.Pages
                 Close();
                 return;
             }
+            startTime = DateTime.Now;
+            GetTariffID(startTime);
+
+            int tariffID = GetTariffID(startTime);
+
+            currentTariff = Core.Context.Tariffs.FirstOrDefault(t => t.ID == tariffID);
+
+            if (currentTariff == null)
+            {
+                MessageBox.Show("Не удалось найти тариф!");
+                return;
+            }
+
+            currentSubscription = Core.Context.Subscription.FirstOrDefault(s => s.ID == currentUser.SubID);
+
+            if (currentSubscription == null)
+            {
+                MessageBox.Show("Не удалось определить вашу подписку!");
+                return;
+            }
+
+            TariffTB.Text = "Тариф №" + currentTariff.ID +
+                ": " + currentTariff.Sum + " ₽/мин, старт " +
+                currentTariff.Start_cost + " ₽";
+
+            SubscriptionTB.Text = "Подписка: " +
+                currentSubscription.Name + " (скидка " +
+                currentSubscription.Sale + "%)";
 
         }
 
@@ -88,6 +117,19 @@ namespace ScooterRental.Pages
                 return;
             }
 
+            if (currentVehicle.Energy <= 5)
+            {
+                MessageBox.Show(
+                    "Недостаточно заряда для поездки! Заряд самоката должен быть не менее 5%.",
+                    "Низкий заряд",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Warning);
+
+                StartButton.IsEnabled = false;
+                FinishButton.IsEnabled = false;
+                return;
+            }
+
             bool vehicleIsBusy = Core.Context.Rentals.Any(r =>
                 r.VechicleID == currentVehicle.ID && r.PayStatusID == 6);
 
@@ -96,29 +138,8 @@ namespace ScooterRental.Pages
                 MessageBox.Show("Этот транспорт уже используется!");
                 return;
             }
-
             startTime = DateTime.Now;
-
-            int tariffID = GetTariffID(startTime);
-
-            currentTariff = Core.Context.Tariffs
-                .FirstOrDefault(t => t.ID == tariffID);
-
-            if (currentTariff == null)
-            {
-                MessageBox.Show("Не удалось найти тариф!");
-                return;
-            }
-
-            currentSubscription = Core.Context.Subscription
-                .FirstOrDefault(s => s.ID == currentUser.SubID);
-
-            if (currentSubscription == null)
-            {
-                MessageBox.Show("Не удалось определить вашу подписку!");
-                return;
-            }
-
+            appliedEnergyLoss = 0;
             currentRental = new Rentals
             {
                 UserID = currentUser.ID,
@@ -129,6 +150,9 @@ namespace ScooterRental.Pages
                 Sum = CalculateCost(TimeSpan.Zero),
                 PayStatusID = 6
             };
+
+            StartButton.IsEnabled = false;
+            FinishButton.IsEnabled = true;
 
             try
             {
@@ -141,17 +165,6 @@ namespace ScooterRental.Pages
                 return;
             }
 
-            StartButton.IsEnabled = false;
-            FinishButton.IsEnabled = true;
-
-            TariffTB.Text = "Тариф №" + currentTariff.ID +
-                ": " + currentTariff.Sum + " ₽/мин, старт " +
-                currentTariff.Start_cost + " ₽";
-
-            SubscriptionTB.Text = "Подписка: " +
-                currentSubscription.Name + " (скидка " +
-                currentSubscription.Sale + "%)";
-
             UpdateDisplay();
 
             timer.Start();
@@ -160,6 +173,7 @@ namespace ScooterRental.Pages
         private void Timer_Tick(object sender, EventArgs e)
         {
             UpdateDisplay();
+            UpdateBatteryCharge();
         }
 
         private void UpdateDisplay()
@@ -208,6 +222,7 @@ namespace ScooterRental.Pages
 
             DateTime endTime = DateTime.Now;
             TimeSpan elapsed = endTime - startTime;
+            UpdateBatteryCharge();
 
             decimal finalCost = CalculateCost(elapsed);
 
@@ -239,6 +254,8 @@ namespace ScooterRental.Pages
 
             ReviewWindow window = new ReviewWindow(currentUser, currentVehicle);
             window.ShowDialog();
+
+            
         }
 
         private void RentWindow_Closing(object sender, CancelEventArgs e)
@@ -252,6 +269,35 @@ namespace ScooterRental.Pages
                     MessageBoxImage.Warning);
 
                 e.Cancel = true;
+            }
+        }
+
+        private void UpdateBatteryCharge()
+        {
+            if (currentRental == null || isFinished)
+                return;
+
+            int totalEnergyLoss = (int)Math.Floor((DateTime.Now - startTime).TotalMinutes / 2);
+
+            int energyToRemove = totalEnergyLoss - appliedEnergyLoss;
+
+            if (energyToRemove <= 0)
+                return;
+
+            currentVehicle.Energy = Math.Max(
+                0,
+                currentVehicle.Energy - energyToRemove);
+
+            try
+            {
+                Core.Context.SaveChanges();
+                appliedEnergyLoss = totalEnergyLoss;
+            }
+            catch (Exception ex)
+            {
+                currentVehicle.Energy += energyToRemove;
+
+                MessageBox.Show("Не удалось обновить заряд самоката: " + ex.Message);
             }
         }
     }

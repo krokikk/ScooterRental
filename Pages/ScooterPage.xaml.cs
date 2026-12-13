@@ -75,12 +75,13 @@ namespace ScooterRental.Pages
             window.ShowDialog();
 
             LoadVehicleInfo();
+
+            NavigationService.GoBack();
         }
 
         private void CloseButton_Click(object sender, RoutedEventArgs e)
         {
-            if (NavigationService.CanGoBack)
-                NavigationService.GoBack();
+            if (NavigationService.CanGoBack)NavigationService.GoBack();
         }
 
         private void WorkButton_Click(object sender, RoutedEventArgs e)

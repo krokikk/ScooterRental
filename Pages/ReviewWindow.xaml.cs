@@ -10,6 +10,7 @@ using System.Windows.Documents;
 using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
+using System.Windows.Navigation;
 using System.Windows.Shapes;
 
 namespace ScooterRental.Pages
@@ -66,7 +67,7 @@ namespace ScooterRental.Pages
                     MessageBoxButton.OK,
                     MessageBoxImage.Information);
 
-                Close();
+                this.Close();
             }
             catch (Exception ex)
             {
@@ -80,7 +81,8 @@ namespace ScooterRental.Pages
 
         private void BackButton_Click(object sender, RoutedEventArgs e)
         {
-            Close();
+            this.Close();
+
         }
     }
 }

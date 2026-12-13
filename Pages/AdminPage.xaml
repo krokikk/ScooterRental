@@ -48,7 +48,7 @@
         </Border>
         <Border Grid.Column="1" Margin="0,10,10,10" Style="{DynamicResource StackBorder}">
             <TabControl x:Name="Tab" Margin="5">
-                <TabItem Header="Пользователи" IsSelected="True" Height="27" Margin="-2,-1,-2,0" VerticalAlignment="Top">
+                <TabItem Header="Пользователи" IsSelected="True" VerticalAlignment="Bottom">
                     <ListBox d:ItemsSource="{d:SampleData ItemCount=5}" x:Name="LBUser">
                         <ListBox.ItemTemplate>
                             <DataTemplate>
@@ -68,7 +68,7 @@
                     </ListBox>
                 </TabItem>
 
-                <TabItem Header="Отзывы" IsSelected="False" Height="27" VerticalAlignment="Bottom">
+                <TabItem Header="Отзывы" IsSelected="False"  VerticalAlignment="Bottom">
                     <ListBox d:ItemsSource="{d:SampleData ItemCount=5}" x:Name="LBReview">
                         <ListBox.ItemTemplate>
                             <DataTemplate>

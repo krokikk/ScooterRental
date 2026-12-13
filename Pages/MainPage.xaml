@@ -9,32 +9,32 @@
       Style="{DynamicResource dark}"
       Title="Главная страница">
 
-    <StackPanel>
-        <StackPanel Orientation="Horizontal">
-            <Button Content="Сменить тему" ToolTip="Смена темы приложения" Click="ChangeTheme_Click" Margin="10" Padding="5"/>
-            <StackPanel>
-                <TextBlock Text="Тип транспорта" HorizontalAlignment="Center" Margin="5" Style="{DynamicResource TextOutBorder}"/>
-                <ComboBox x:Name="ChooseCB" Margin="5" SelectionChanged="ChooseCB_SelectionChanged" Width="150" ToolTip="Выбор типа транспорта">
-                    <ComboBoxItem Content="Все"/>
-                    <ComboBoxItem Content="Электросамокаты"/>
-                    <ComboBoxItem Content="Электровелосипеды"/>
-                </ComboBox>
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <StackPanel Grid.Row="0">
+                <StackPanel Orientation="Horizontal">
+                    <Button Content="Сменить тему" ToolTip="Смена темы приложения" Click="ChangeTheme_Click" Margin="10" Padding="5"/>
+                    <StackPanel>
+                        <TextBlock Text="Тип транспорта" HorizontalAlignment="Center" Margin="5" Style="{DynamicResource TextOutBorder}"/>
+                        <ComboBox x:Name="ChooseCB" Margin="5" SelectionChanged="ChooseCB_SelectionChanged" Width="150" ToolTip="Выбор типа транспорта">
+                            <ComboBoxItem Content="Все"/>
+                            <ComboBoxItem Content="Электросамокаты"/>
+                            <ComboBoxItem Content="Электровелосипеды"/>
+                        </ComboBox>
+                    </StackPanel>
+                    <Button Content="Выйти из профиля" ToolTip="Переход на страницу входа" Padding="5" Margin="400,0,0,0" Click="ExitButton_Click"/>
+                    <Button Content="Профиль" Click="ProfileClick" Margin="10" ToolTip="Перейти в профиль" Padding="5"/>
+                </StackPanel>
             </StackPanel>
-            <Button Content="Выйти из профиля" ToolTip="Переход на страницу входа" Padding="5" Margin="400,0,0,0" Click="ExitButton_Click"/>
-            <Button Content="Профиль" Click="ProfileClick" Margin="10" ToolTip="Перейти в профиль" Padding="5"/>
-        </StackPanel>
-        <Canvas>
-            <Image Source="/Images/map.jpg" Height="506" Width="864" HorizontalAlignment="Center" VerticalAlignment="Top" Canvas.Left="12" Canvas.Top="4"/>
-            <Button x:Name="Scooter1" Click="ChooseClick1"  Style="{DynamicResource SchooterBtn}" Canvas.Left="643" Canvas.Top="62" HorizontalAlignment="Left" VerticalAlignment="Top" />
-            <Button  x:Name="Bike1" Click="ChooseClick2" Style="{DynamicResource BikeBtn}" Canvas.Left="710" Canvas.Top="393" />
-            <Button x:Name="Scooter2" Click="ChooseClick3" Style="{DynamicResource SchooterBtn}" Canvas.Left="117" Canvas.Top="149" />
-            <Button x:Name="Scooter3" Click="ChooseClick4" Style="{DynamicResource SchooterBtn}" Canvas.Left="668" Canvas.Top="52"/>
-            <Button x:Name="Bike2" Click="ChooseClick5" Style="{DynamicResource BikeBtn}" Canvas.Left="87" Canvas.Top="159"  />
-            <Button x:Name="Scooter4" Click="ChooseClick6" Style="{DynamicResource SchooterBtn}" Canvas.Left="643" Canvas.Top="455"/>
-            <Button x:Name="Scooter5" Click="ChooseClick7" Style="{DynamicResource SchooterBtn}" Canvas.Left="702" Canvas.Top="418" />
-            <Button x:Name="Scooter6" Click="ChooseClick8" Style="{DynamicResource SchooterBtn}" Canvas.Left="321" Canvas.Top="74" HorizontalAlignment="Center" VerticalAlignment="Top" />
-            <Button x:Name="Bike3" Click="ChooseClick9" Style="{DynamicResource BikeBtn}" Canvas.Left="341" Canvas.Top="49" RenderTransformOrigin="0.28,-0.04" />
-            <Button x:Name="Bike4" Click="ChooseClick10" Style="{DynamicResource BikeBtn}" Canvas.Left="183" Canvas.Top="340" RenderTransformOrigin="0.94,-0.84" />
-        </Canvas>
-    </StackPanel>
+
+        <Grid Grid.Row="1">
+            <Grid x:Name="MapHost"/>
+            <Canvas x:Name="MapOverlay" IsHitTestVisible="True" ClipToBounds="True"/>
+        </Grid>
+
+    </Grid>
 </Page>

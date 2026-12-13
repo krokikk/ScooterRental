@@ -23,6 +23,8 @@ namespace ScooterRental
         public int ID { get; set; }
         public string Name { get; set; }
         public string Addres { get; set; }
+        public Nullable<decimal> Latitude { get; set; }
+        public Nullable<decimal> Longitude { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<Vechicles> Vechicles { get; set; }

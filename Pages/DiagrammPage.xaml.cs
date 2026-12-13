@@ -51,9 +51,7 @@ namespace ScooterRental.Pages
             CmbDiagram.SelectedItem = SeriesChartType.Column;
         }
 
-        private void UpdateChart(
-            object sender,
-            SelectionChangedEventArgs e)
+        private void UpdateChart(object sender, SelectionChangedEventArgs e)
         {
             if (CmbDiagram.SelectedItem == null)
                 return;
@@ -63,7 +61,7 @@ namespace ScooterRental.Pages
 
             ChartPayments.Series.Clear();
 
-            Series series = new Series("Суммы поездок");
+            Series series = new Series("Сумма поездок пользователей");
             series.ChartType = chartType;
             series.IsValueShownAsLabel = true;
             series.ChartArea = "Main";
@@ -71,33 +69,49 @@ namespace ScooterRental.Pages
 
             ChartPayments.Series.Add(series);
 
-            // Получаем все поездки всех пользователей
+            // Получаем поездки всех пользователей
             var trips = Core.Context.Rentals
-                .OrderBy(r => r.Start_time)
+                .Include("User")
                 .ToList();
 
-            foreach (var trip in trips)
-            {
-                string userName = trip.User != null
-                    ? trip.User.FIO
-                    : "Неизвестный пользователь";
+            // Группируем поездки по пользователям и суммируем стоимость
+            var userPayments = trips
+                .GroupBy(r => new
+                {
+                    r.UserID,
+                    UserName = r.User != null
+                        ? r.User.FIO
+                        : "Неизвестный пользователь"
+                })
+                .Select(g => new
+                {
+                    UserName = g.Key.UserName,
+                    TotalSum = g.Sum(r => r.Sum),
+                    TripsCount = g.Count()
+                })
+                .OrderByDescending(g => g.TotalSum)
+                .ToList();
 
+            foreach (var user in userPayments)
+            {
                 int pointIndex = series.Points.AddXY(
-                    "№" + trip.ID + " " + userName,
-                    trip.Sum);
+                    user.UserName,
+                    user.TotalSum
+                );
 
                 series.Points[pointIndex].ToolTip =
-                    "Поездка №" + trip.ID +
-                    "\nПользователь: " + userName +
-                    "\nСумма: " + trip.Sum +
-                    "\nДата: " +
-                    trip.Start_time.ToString("dd.MM.yyyy HH:mm");
+                    "Пользователь: " + user.UserName +
+                    "\nКоличество поездок: " + user.TripsCount +
+                    "\nОбщая сумма: " + user.TotalSum;
             }
 
             ChartPayments.Titles.Clear();
-            ChartPayments.Titles.Add("Суммы всех поездок пользователей");
 
-            if (trips.Count == 0)
+            ChartPayments.Titles.Add(
+                "Общая сумма поездок по пользователям"
+            );
+
+            if (userPayments.Count == 0)
             {
                 ChartPayments.Titles.Add("Поездок пока нет");
             }
