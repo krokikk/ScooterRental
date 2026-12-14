@@ -30,7 +30,7 @@ namespace ScooterRental.Pages
 
         private void Button_Click(object sender, RoutedEventArgs e)
         {
-            Window window = new ReviewWindow(currentUser, null);
+            Window window = new RequestForUnblockingWindow(currentUser);
             window.Show();
             this.Close();
             

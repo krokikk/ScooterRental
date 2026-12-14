@@ -30,6 +30,7 @@ namespace ScooterRental.Pages
 
             LoadUser();
             LoadReviews();
+            LoadRequests();
         }
 
 
@@ -129,7 +130,83 @@ namespace ScooterRental.Pages
             }
 
         }
+        private void LoadRequests()
+        {
+            LBRequests.ItemsSource = Core.Context.UnblockRequests.Include("User").Where(r => r.RequestStatus == "Ожидает").OrderByDescending(r => r.RequestDate).ToList();
+        }
 
+        private void RejectRequest_Click(object sender, RoutedEventArgs e)
+        {
+            Button button = sender as Button;
+            UnblockRequests request = button?.DataContext as UnblockRequests;
+
+            if (request == null) return;
+
+            MessageBoxResult result = MessageBox.Show(
+                "Отклонить заявку пользователя?",
+                "Подтверждение",
+                MessageBoxButton.YesNo,
+                MessageBoxImage.Question);
+
+            if (result != MessageBoxResult.Yes) return;
+
+            try
+            {
+                request.RequestStatus = "Отклонена";
+
+                Core.Context.SaveChanges();
+
+                MessageBox.Show("Заявка отклонена!");
+
+                LoadRequests();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Ошибка: " + ex.Message);
+            }
+        }
+
+        private void ApproveRequest_Click(object sender, RoutedEventArgs e)
+        {
+            Button button = sender as Button;
+            UnblockRequests request = button?.DataContext as UnblockRequests;
+
+            if (request == null) return;
+
+            MessageBoxResult result = MessageBox.Show(
+                "Одобрить заявку и разблокировать пользователя?",
+                "Подтверждение",
+                MessageBoxButton.YesNo,
+                MessageBoxImage.Question);
+
+            if (result != MessageBoxResult.Yes) return;
+
+            try
+            {
+                User user = Core.Context.User
+                    .FirstOrDefault(u => u.ID == request.UserID);
+
+                if (user == null)
+                {
+                    MessageBox.Show("Пользователь не найден!");
+                    return;
+                }
+
+                user.UserStatus = true;
+                request.RequestStatus = "Одобрена";
+
+                Core.Context.SaveChanges();
+
+                MessageBox.Show("Пользователь успешно разблокирован!");
+
+                LoadRequests();
+                LoadUser();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Ошибка: " + ex.Message);
+            }
+        }
 
         private void Button_Click_2(object sender, RoutedEventArgs e)
         {

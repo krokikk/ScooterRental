@@ -39,5 +39,6 @@ namespace ScooterRental
         public virtual DbSet<Vechicles> Vechicles { get; set; }
         public virtual DbSet<Vechicles_Models> Vechicles_Models { get; set; }
         public virtual DbSet<Vechicles_Types> Vechicles_Types { get; set; }
+        public virtual DbSet<UnblockRequests> UnblockRequests { get; set; }
     }
 }

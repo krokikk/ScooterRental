@@ -20,6 +20,7 @@ namespace ScooterRental
             this.Maintenance = new HashSet<Maintenance>();
             this.Rentals = new HashSet<Rentals>();
             this.Review = new HashSet<Review>();
+            this.UnblockRequests = new HashSet<UnblockRequests>();
         }
     
         public int ID { get; set; }
@@ -42,5 +43,7 @@ namespace ScooterRental
         public virtual ICollection<Review> Review { get; set; }
         public virtual Roles Roles { get; set; }
         public virtual Subscription Subscription { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<UnblockRequests> UnblockRequests { get; set; }
     }
 }

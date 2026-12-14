@@ -37,8 +37,7 @@ namespace ScooterRental.Pages
                 .FirstOrDefault(s => s.ID == currentUser.SubID);
         }
 
-            private void SubscriptionsLB_SelectionChanged(
-                object sender, SelectionChangedEventArgs e)
+        private void SubscriptionsLB_SelectionChanged(object sender, SelectionChangedEventArgs e)
             {
                 Subscription selected =
                     SubscriptionsLB.SelectedItem as Subscription;
@@ -51,10 +50,9 @@ namespace ScooterRental.Pages
             PriceTB.Text = "Стоимость за месяц: " + string.Format("{0:0.00} ₽", selected.Price);
         }
 
-            private void BuyButton_Click(object sender, RoutedEventArgs e)
+        private void BuyButton_Click(object sender, RoutedEventArgs e)
             {
-                Subscription selected =
-                    SubscriptionsLB.SelectedItem as Subscription;
+                Subscription selected = SubscriptionsLB.SelectedItem as Subscription;
 
                 if (selected == null)
                 {
@@ -62,7 +60,13 @@ namespace ScooterRental.Pages
                     return;
                 }
 
-                var result = MessageBox.Show(
+                if (selected != null && selected.ID == 5 && currentUser.RoleID != 3)
+                {
+                    MessageBox.Show("Это подписка только для сотрудников компании!");
+                    return;
+                }
+
+            var result = MessageBox.Show(
                     "Оформить подписку?" + selected.Name,
                     "Подтверждение",
                     MessageBoxButton.YesNo,

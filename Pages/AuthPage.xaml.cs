@@ -38,14 +38,6 @@ namespace ScooterRental.Pages
 
             var currentUser = Core.Context.User.FirstOrDefault(u => u.Login == LoginTB.Text);
 
-            if (currentUser.UserStatus == false)
-            {
-                Window window = new BlockWindow(currentUser);
-                window.Show();
-                return;
-            }
-
-
             if (currentUser != null)
             {
                 if (currentUser.Password == GetHash(PasswordPB.Password))
@@ -82,9 +74,18 @@ namespace ScooterRental.Pages
                 }
 
             }
+
             else
             {
                 MessageBox.Show("Пользователя с таким логином нет.");
+            }
+
+            if (currentUser.UserStatus == false)
+            {
+                Window window = new BlockWindow(currentUser);
+                window.Show();
+                NavigationService.Navigate(new AuthPage());
+
             }
         }
 

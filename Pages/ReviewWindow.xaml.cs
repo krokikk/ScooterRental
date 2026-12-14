@@ -55,7 +55,6 @@ namespace ScooterRental.Pages
                     VechiclesID = currentVechicle.ID,
                     Rate = rating,
                     Text = comment,
-                    Answer = null
                 };
 
                 Core.Context.Review.Add(review);

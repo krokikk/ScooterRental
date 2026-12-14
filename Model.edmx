@@ -49,7 +49,6 @@
           <Property Name="VechiclesID" Type="int" Nullable="false" />
           <Property Name="Text" Type="nvarchar(max)" />
           <Property Name="Rate" Type="int" Nullable="false" />
-          <Property Name="Answer" Type="nvarchar(max)" />
         </EntityType>
         <EntityType Name="Roles">
           <Key>
@@ -98,6 +97,16 @@
           </Key>
           <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
           <Property Name="Name" Type="nvarchar" MaxLength="100" Nullable="false" />
+        </EntityType>
+        <EntityType Name="UnblockRequests">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="UserID" Type="int" Nullable="false" />
+          <Property Name="Message" Type="nvarchar" MaxLength="1000" Nullable="false" />
+          <Property Name="RequestDate" Type="datetime" Nullable="false" />
+          <Property Name="RequestStatus" Type="nvarchar" MaxLength="30" Nullable="false" />
         </EntityType>
         <EntityType Name="User">
           <Key>
@@ -309,6 +318,18 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <Association Name="FK_UnblockRequests_User">
+          <End Role="User" Type="Self.User" Multiplicity="1" />
+          <End Role="UnblockRequests" Type="Self.UnblockRequests" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="User">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="UnblockRequests">
+              <PropertyRef Name="UserID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         <Association Name="FK_Vechicles_Vechicles_Models">
           <End Role="Vechicles_Models" Type="Self.Vechicles_Models" Multiplicity="1" />
           <End Role="Vechicles" Type="Self.Vechicles" Multiplicity="*" />
@@ -332,6 +353,7 @@
           <EntitySet Name="sysdiagrams" EntityType="Self.sysdiagrams" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Tariffs" EntityType="Self.Tariffs" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="TypeOfMaintenance" EntityType="Self.TypeOfMaintenance" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="UnblockRequests" EntityType="Self.UnblockRequests" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="User" EntityType="Self.User" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Vechicles" EntityType="Self.Vechicles" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Vechicles_Models" EntityType="Self.Vechicles_Models" Schema="dbo" store:Type="Tables" />
@@ -391,6 +413,10 @@
           <AssociationSet Name="FK__Vechicles__TypeI__5535A963" Association="Self.FK__Vechicles__TypeI__5535A963">
             <End Role="Vechicles_Types" EntitySet="Vechicles_Types" />
             <End Role="Vechicles" EntitySet="Vechicles" />
+          </AssociationSet>
+          <AssociationSet Name="FK_UnblockRequests_User" Association="Self.FK_UnblockRequests_User">
+            <End Role="User" EntitySet="User" />
+            <End Role="UnblockRequests" EntitySet="UnblockRequests" />
           </AssociationSet>
           <AssociationSet Name="FK_Vechicles_Vechicles_Models" Association="Self.FK_Vechicles_Vechicles_Models">
             <End Role="Vechicles_Models" EntitySet="Vechicles_Models" />
@@ -452,11 +478,10 @@
           <Property Name="ID" Type="Int32" Nullable="false" />
           <Property Name="UserID" Type="Int32" Nullable="false" />
           <Property Name="VechiclesID" Type="Int32" Nullable="false" />
-          <Property Name="Text" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="Text" MaxLength="Max" FixedLength="false" Unicode="true" Type="String" />
           <Property Name="Rate" Type="Int32" Nullable="false" />
           <NavigationProperty Name="User" Relationship="Self.FK__Review__UserID__59063A47" FromRole="Review" ToRole="User" />
           <NavigationProperty Name="Vechicles" Relationship="Self.FK__Review__Vechicle__5812160E" FromRole="Review" ToRole="Vechicles" />
-          <Property Name="Answer" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
         </EntityType>
         <EntityType Name="Roles">
           <Key>
@@ -532,6 +557,7 @@
           <NavigationProperty Name="Review" Relationship="Self.FK__Review__UserID__59063A47" FromRole="User" ToRole="Review" />
           <NavigationProperty Name="Roles" Relationship="Self.FK__User__RoleID__571DF1D5" FromRole="User" ToRole="Roles" />
           <NavigationProperty Name="Subscription" Relationship="Self.FK__User__SubID__628FA481" FromRole="User" ToRole="Subscription" />
+          <NavigationProperty Name="UnblockRequests" Relationship="ScooterRentalModel.FK_UnblockRequests_User" FromRole="User" ToRole="UnblockRequests" />
         </EntityType>
         <EntityType Name="Vechicles">
           <Key>
@@ -822,7 +848,35 @@
             <End Role="Vechicles_Models" EntitySet="Vechicles_Models" />
             <End Role="Vechicles" EntitySet="Vechicles" />
           </AssociationSet>
+          <EntitySet Name="UnblockRequests" EntityType="ScooterRentalModel.UnblockRequests" />
+          <AssociationSet Name="FK_UnblockRequests_User" Association="ScooterRentalModel.FK_UnblockRequests_User">
+            <End Role="User" EntitySet="User" />
+            <End Role="UnblockRequests" EntitySet="UnblockRequests" />
+          </AssociationSet>
         </EntityContainer>
+        <EntityType Name="UnblockRequests">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="UserID" Type="Int32" Nullable="false" />
+          <Property Name="Message" Type="String" Nullable="false" MaxLength="1000" FixedLength="false" Unicode="true" />
+          <Property Name="RequestDate" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="RequestStatus" Type="String" Nullable="false" MaxLength="30" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="User" Relationship="ScooterRentalModel.FK_UnblockRequests_User" FromRole="UnblockRequests" ToRole="User" />
+        </EntityType>
+        <Association Name="FK_UnblockRequests_User">
+          <End Type="ScooterRentalModel.User" Role="User" Multiplicity="1" />
+          <End Type="ScooterRentalModel.UnblockRequests" Role="UnblockRequests" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="User">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="UnblockRequests">
+              <PropertyRef Name="UserID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
       </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
@@ -870,7 +924,6 @@
           <EntitySetMapping Name="Review">
             <EntityTypeMapping TypeName="ScooterRentalModel.Review">
               <MappingFragment StoreEntitySet="Review">
-                <ScalarProperty Name="Answer" ColumnName="Answer" />
                 <ScalarProperty Name="ID" ColumnName="ID" />
                 <ScalarProperty Name="UserID" ColumnName="UserID" />
                 <ScalarProperty Name="VechiclesID" ColumnName="VechiclesID" />
@@ -976,6 +1029,17 @@
               <MappingFragment StoreEntitySet="Vechicles_Types">
                 <ScalarProperty Name="ID" ColumnName="ID" />
                 <ScalarProperty Name="Type_name" ColumnName="Type_name" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="UnblockRequests">
+            <EntityTypeMapping TypeName="ScooterRentalModel.UnblockRequests">
+              <MappingFragment StoreEntitySet="UnblockRequests">
+                <ScalarProperty Name="RequestStatus" ColumnName="RequestStatus" />
+                <ScalarProperty Name="RequestDate" ColumnName="RequestDate" />
+                <ScalarProperty Name="Message" ColumnName="Message" />
+                <ScalarProperty Name="UserID" ColumnName="UserID" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>

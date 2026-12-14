@@ -6,7 +6,14 @@
         xmlns:local="clr-namespace:ScooterRental.Pages"
         mc:Ignorable="d"
         Title="RequestForUnblockingWindow" Height="450" Width="800">
-    <Grid>
-        
-    </Grid>
+    <StackPanel Margin="15">
+        <TextBlock Text="Ваш аккаунт заблокирован" Style="{DynamicResource TextOutBorder2}" Margin="15"/>
+        <TextBlock Text="Вы можете отправить администратору заявку на разблокировку. Укажите причину обращения:" TextWrapping="Wrap" Style="{DynamicResource Text}" Margin="5"/>
+
+        <TextBox x:Name="MessageTB" AcceptsReturn="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" MinHeight="100"/>
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="15">
+            <Button Content="Закрыть" Width="100" Click="CloseButton_Click"/>
+            <Button Content="Отправить заявку" Width="140" Click="SendButton_Click" Style="{DynamicResource ReverseButton}"/>
+        </StackPanel>
+    </StackPanel>
 </Window>

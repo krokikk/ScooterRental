@@ -34,6 +34,8 @@
         <AssociationConnector Association="ScooterRentalModel.FK__User__SubID__628FA481" ManuallyRouted="false" />
         <AssociationConnector Association="ScooterRentalModel.FK__Vechicles__TypeI__5535A963" ManuallyRouted="false" />
         <AssociationConnector Association="ScooterRentalModel.FK_Vechicles_Vechicles_Models" ManuallyRouted="false" />
+        <EntityTypeShape EntityType="ScooterRentalModel.UnblockRequests" Width="1.5" PointX="5.25" PointY="12.375" />
+        <AssociationConnector Association="ScooterRentalModel.FK_UnblockRequests_User" />
       </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>
