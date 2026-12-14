@@ -173,6 +173,13 @@
         <Setter Property="BorderThickness" Value="2"/>
     </Style>
 
+    <Style TargetType="ListBox" x:Key="LB1">
+        <Setter Property="Background" Value="#e5ded2"/>
+        <Setter Property="BorderThickness" Value="0"/>
+        <Setter Property="FontFamily" Value="Comic Sans MS"/>
+        <Setter Property="Foreground" Value="#142841"/>
+    </Style>
+
     <Style TargetType="CheckBox">
         <Setter Property="Foreground" Value="#142841"/>
         <Setter Property="FontFamily" Value="Comic Sans MS"/>

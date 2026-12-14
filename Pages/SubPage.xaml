@@ -6,9 +6,26 @@
       xmlns:local="clr-namespace:ScooterRental.Pages"
       mc:Ignorable="d" 
       d:DesignHeight="450" d:DesignWidth="800"
-      Title="SubPage">
+      Title="SubPage"
+      Style="{DynamicResource dark}">
 
     <Grid>
-        
+        <StackPanel>
+            <StackPanel Margin="35">
+            <TextBlock Text="Выбор подписки" Margin="15" Style="{DynamicResource TextOutBorder}" FontSize="22"/>
+            <TextBlock Text="Выберите подходящую подписку:" Style="{DynamicResource TextOutBorder}" Margin="5"/>
+            <ListBox x:Name="SubscriptionsLB" DisplayMemberPath="Name" SelectionChanged="SubscriptionsLB_SelectionChanged" d:ItemsSource="{d:SampleData ItemCount=5}" Style="{DynamicResource LB1}"/>
+            <Border Style="{DynamicResource Border2}" Margin="15">
+                <StackPanel>
+                    <TextBlock x:Name="NameTB" Style="{DynamicResource Text2}"/>
+                        <TextBlock x:Name="SaleTB" Margin="5" Style="{DynamicResource Text2}"/>
+                        <TextBlock x:Name="PriceTB" Margin="5" Style="{DynamicResource Text2}"/>
+                </StackPanel>
+            </Border>
+
+            <Button Content="Оформить подписку" Height="40" Width="200" Click="BuyButton_Click"/>
+                <Button Content="Назад" Height="40" Width="200" Margin="10" Click="BackButton_Click"/>
+        </StackPanel>
+        </StackPanel>
     </Grid>
 </Page>

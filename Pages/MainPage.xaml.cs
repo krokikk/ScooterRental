@@ -56,18 +56,7 @@ namespace ScooterRental.Pages
         public MainPage(User user)
         {
             InitializeComponent();
-
-            Unloaded += (s, e) =>
-            {
-                StopMapTimer();
-            };
-            Loaded += (s, e) =>
-            {
-                if (mapTimer != null)
-                {
-                    mapTimer.Start();
-                }      
-            };
+ 
             currentUser = user;
 
             mapControl = new MapControl();
@@ -360,16 +349,6 @@ namespace ScooterRental.Pages
 
             UpdateVehicleButtonPositions();
         }
-
-        private void StopMapTimer()
-        {
-            if (mapTimer != null)
-            {
-                mapTimer.Stop();
-                mapTimer = null;
-            }
-        }
-
         private void ExitButton_Click(object sender, RoutedEventArgs e)
         {
             MessageBoxResult result = MessageBox.Show("Вы действительно хотите выйти?", "Подтверждение выхода", MessageBoxButton.YesNo, MessageBoxImage.Question);

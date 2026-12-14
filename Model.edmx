@@ -72,6 +72,7 @@
           <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
           <Property Name="Name" Type="nvarchar" MaxLength="100" Nullable="false" />
           <Property Name="Sale" Type="int" Nullable="false" />
+          <Property Name="Price" Type="int" />
         </EntityType>
         <EntityType Name="sysdiagrams">
           <Key>
@@ -482,6 +483,7 @@
           <Property Name="Name" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
           <Property Name="Sale" Type="Int32" Nullable="false" />
           <NavigationProperty Name="User" Relationship="Self.FK__User__SubID__628FA481" FromRole="Subscription" ToRole="User" />
+          <Property Name="Price" Type="Int32" />
         </EntityType>
         <EntityType Name="sysdiagrams">
           <Key>
@@ -896,6 +898,7 @@
           <EntitySetMapping Name="Subscription">
             <EntityTypeMapping TypeName="ScooterRentalModel.Subscription">
               <MappingFragment StoreEntitySet="Subscription">
+                <ScalarProperty Name="Price" ColumnName="Price" />
                 <ScalarProperty Name="ID" ColumnName="ID" />
                 <ScalarProperty Name="Name" ColumnName="Name" />
                 <ScalarProperty Name="Sale" ColumnName="Sale" />

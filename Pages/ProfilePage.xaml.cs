@@ -49,12 +49,12 @@ namespace ScooterRental.Pages
 
         private void ButtonSub_Click(object sender, RoutedEventArgs e)
         {
-
+            NavigationService.Navigate(new SubPage(currentUser));
         }
 
         private void ButtonFine_Click(object sender, RoutedEventArgs e)
         {
-
+            NavigationService.Navigate(new FinesPage(currentUser));
         }
 
 

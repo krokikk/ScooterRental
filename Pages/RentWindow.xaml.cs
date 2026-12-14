@@ -206,30 +206,35 @@ namespace ScooterRental.Pages
             return decimal.Round(cost, 2, MidpointRounding.AwayFromZero);
         }
 
+
         private void FinishButton_Click(object sender, RoutedEventArgs e)
         {
             if (currentRental == null || isFinished)
                 return;
 
-            MessageBoxResult result = MessageBox.Show(
-                "Вы действительно хотите завершить поездку?",
-                "Завершение поездки",
-                MessageBoxButton.YesNo,
-                MessageBoxImage.Question);
+            ParkingSelectWindow parkingWindow = new ParkingSelectWindow();
 
-            if (result != MessageBoxResult.Yes)
+            if (parkingWindow.ShowDialog() != true)
+                return;
+
+            Parking selectedParking = parkingWindow.SelectedParking;
+
+            if (selectedParking == null)
                 return;
 
             DateTime endTime = DateTime.Now;
             TimeSpan elapsed = endTime - startTime;
+
             UpdateBatteryCharge();
 
             decimal finalCost = CalculateCost(elapsed);
 
             currentRental.End_time = endTime;
             currentRental.Sum = finalCost;
-
             currentRental.PayStatusID = 7;
+
+            currentVehicle.ParkingID = selectedParking.ID;
+            currentVehicle.Parking = selectedParking;
 
             try
             {
@@ -249,14 +254,19 @@ namespace ScooterRental.Pages
             StartButton.IsEnabled = false;
             FinishButton.IsEnabled = false;
 
-            MessageBox.Show("Поездка завершена!\n\n" + "Продолжительность: " + TimerTB.Text + "\nИтоговая стоимость: " + finalCost.ToString("0.00") + " ₽",
-                "Готово", MessageBoxButton.OK, MessageBoxImage.Information);
+            MessageBox.Show(
+                "Поездка завершена!\n\n" +
+                "Продолжительность: " + TimerTB.Text + "\n" +
+                "Итоговая стоимость: " + finalCost.ToString("0.00") + " ₽\n" +
+                "Новая парковка: " + selectedParking.Name,
+                "Готово",
+                MessageBoxButton.OK,
+                MessageBoxImage.Information);
 
             ReviewWindow window = new ReviewWindow(currentUser, currentVehicle);
             window.ShowDialog();
-
-            
         }
+
 
         private void RentWindow_Closing(object sender, CancelEventArgs e)
         {

@@ -63,6 +63,11 @@ namespace ScooterRental.Pages
             RatingTB.Text = currentVechicle.Rating.ToString("0.0") + " ★";
             EnergyTB.Text = currentVechicle.Energy + "%";
             ParkingTB.Text = currentVechicle.Parking?.Name ?? "Парковка не найдена";
+
+            if( currentVechicle.Energy <= 5)
+            {
+                currentVechicle.Status = false;
+            }
             StatusTB.Text = currentVechicle.Status ? "Активен" : "Неактивен";
 
         }

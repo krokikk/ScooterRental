@@ -9,6 +9,19 @@
       Title="FinesPage">
 
     <Grid>
-        
+        <StackPanel Margin="35">
+            <TextBlock Text="Оплата штрафа" Margin="10" Style="{DynamicResource TextOutBorder2}"/>
+
+            <Border Style="{DynamicResource Border2}">
+                <StackPanel>
+                    <TextBlock Text="Информация о штрафе" Margin="10" Style="{DynamicResource Text2}"/>
+                    <TextBlock x:Name="FineStatusTB" TextWrapping="Wrap" Margin="5" Style="{DynamicResource Text2}"/>
+                    <TextBlock x:Name="FineSumTB" Margin="5" Style="{DynamicResource Text2}"/>
+                </StackPanel>
+            </Border>
+            <Button x:Name="PayButton" Content="Оплатить штраф" Height="40" Width="200" Click="PayButton_Click" Style="{DynamicResource ReverseButton}" Margin="10"/>
+
+            <Button Content="Назад" Height="40" Width="200" Click="BackButton_Click"/>
+        </StackPanel>
     </Grid>
 </Page>
