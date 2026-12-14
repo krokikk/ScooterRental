@@ -140,11 +140,14 @@ namespace ScooterRental.Pages
             currentUser.IsFine = IsFineCB.IsChecked == true;
             currentUser.FineSum = fineSum;
 
-            if (isNewUser)
+            if (!string.IsNullOrWhiteSpace(PasswordPB.Password))
             {
                 currentUser.Password = GetHash(PasswordPB.Password);
-                currentUser.Age = AgeDP.SelectedDate.Value;
+            }
 
+            if (isNewUser)
+            {
+                currentUser.Age = AgeDP.SelectedDate.Value;
                 Core.Context.User.Add(currentUser);
             }
 

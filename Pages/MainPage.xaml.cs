@@ -51,6 +51,7 @@ namespace ScooterRental.Pages
         }
 
         private List<VehicleMarker> vehicleMarkers = new List<VehicleMarker>();
+        private string selectedVehicleType = "Все";
 
 
         public MainPage(User user)
@@ -219,45 +220,46 @@ namespace ScooterRental.Pages
 
         private void UpdateVehicleButtonPositions()
         {
-            if (mapControl == null ||
-                MapOverlay.ActualWidth == 0 ||
-                MapOverlay.ActualHeight == 0)
+            if (mapControl == null || MapOverlay.ActualWidth == 0 || MapOverlay.ActualHeight == 0)
                 return;
 
             var viewport = mapControl.Viewport;
-
             double centerX = viewport.Center.X;
             double centerY = viewport.Center.Y;
             double resolution = viewport.Resolution;
 
-
             foreach (var marker in vehicleMarkers)
             {
-                double x = (marker.X - centerX) / resolution
-                           + viewport.Width / 2;
-
-                double y = (centerY - marker.Y) / resolution
-                           + viewport.Height / 2;
+                double x = (marker.X - centerX) / resolution + viewport.Width / 2;
+                double y = (centerY - marker.Y) / resolution + viewport.Height / 2;
 
                 if (marker.Total > 1)
                 {
                     double radius = 35;
-
                     double angle = 2 * Math.PI * marker.Position / marker.Total;
-
                     x += radius * Math.Cos(angle);
                     y += radius * Math.Sin(angle);
                 }
 
-                Canvas.SetLeft( marker.Button, x - marker.Button.Width / 2);
+                Canvas.SetLeft(marker.Button, x - marker.Button.Width / 2);
+                Canvas.SetTop(marker.Button, y - marker.Button.Height / 2);
 
-                Canvas.SetTop( marker.Button, y - marker.Button.Height / 2);
+                bool matchesType =
+                    selectedVehicleType == "Все" ||
+                    (selectedVehicleType == "Электросамокаты" &&
+                     marker.TypeName.IndexOf("самокат", StringComparison.OrdinalIgnoreCase) >= 0) ||
+                    (selectedVehicleType == "Электровелосипеды" &&
+                     marker.TypeName.IndexOf("велосипед", StringComparison.OrdinalIgnoreCase) >= 0);
 
-                marker.Button.Visibility =
+                bool isOnScreen =
                     x >= -50 &&
                     y >= -50 &&
                     x <= MapOverlay.ActualWidth + 50 &&
-                    y <= MapOverlay.ActualHeight + 50 ? Visibility.Visible : Visibility.Collapsed;
+                    y <= MapOverlay.ActualHeight + 50;
+
+                marker.Button.Visibility = matchesType && isOnScreen
+                    ? Visibility.Visible
+                    : Visibility.Collapsed;
             }
         }
 
@@ -314,39 +316,12 @@ namespace ScooterRental.Pages
 
         // выбор типа транспорта
 
-        private void ChooseCB_SelectionChanged(
-            object sender, SelectionChangedEventArgs e)
+        private void ChooseCB_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
             if (ChooseCB.SelectedItem == null)
                 return;
 
-            string selectedType =
-                (ChooseCB.SelectedItem as ComboBoxItem)?.Content.ToString();
-
-            foreach (var marker in vehicleMarkers)
-            {
-                if (selectedType == "Все")
-                {
-                    marker.Button.Visibility = Visibility.Visible;
-                }
-                else if (selectedType == "Электросамокаты")
-                {
-                    marker.Button.Visibility =
-                        marker.TypeName.IndexOf("самокат",
-                        StringComparison.OrdinalIgnoreCase) >= 0
-                            ? Visibility.Visible
-                            : Visibility.Collapsed;
-                }
-                else if (selectedType == "Электровелосипеды")
-                {
-                    marker.Button.Visibility =
-                        marker.TypeName.IndexOf("велосипед",
-                        StringComparison.OrdinalIgnoreCase) >= 0
-                            ? Visibility.Visible
-                            : Visibility.Collapsed;
-                }
-            }
-
+            selectedVehicleType = (ChooseCB.SelectedItem as ComboBoxItem)?.Content.ToString() ?? "Все";
             UpdateVehicleButtonPositions();
         }
         private void ExitButton_Click(object sender, RoutedEventArgs e)

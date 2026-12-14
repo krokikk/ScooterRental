@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:ScooterRental.Pages"
         mc:Ignorable="d"
-        Title="RequestForUnblockingWindow" Height="450" Width="800">
+        Title="Заявка на разблокировку" Height="450" Width="800">
     <StackPanel Margin="15">
         <TextBlock Text="Ваш аккаунт заблокирован" Style="{DynamicResource TextOutBorder2}" Margin="15"/>
         <TextBlock Text="Вы можете отправить администратору заявку на разблокировку. Укажите причину обращения:" TextWrapping="Wrap" Style="{DynamicResource Text}" Margin="5"/>

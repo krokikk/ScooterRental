@@ -72,7 +72,7 @@ namespace ScooterRental.Pages
 
         private void BackButton_Click(object sender, RoutedEventArgs e)
         {
-            NavigationService.GoBack();
+            NavigationService.Navigate(new MainPage(currentUser));
         }
 
        
