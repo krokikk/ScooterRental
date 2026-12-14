@@ -207,6 +207,7 @@ namespace ScooterRental.Pages
         }
 
 
+
         private void FinishButton_Click(object sender, RoutedEventArgs e)
         {
             if (currentRental == null || isFinished)

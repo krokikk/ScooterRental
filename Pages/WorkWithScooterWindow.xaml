@@ -5,8 +5,31 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:ScooterRental.Pages"
         mc:Ignorable="d"
-        Title="WorkWithScooterWindow" Height="450" Width="800">
-    <Grid>
-        
+        Title="Обслуживание транспорта" Height="500" Width="800">
+    <Grid Margin="20">
+        <StackPanel>
+            <TextBlock Text="ОБСЛУЖИВАНИЕ ТРАНСПОРТА" Style="{DynamicResource TextOutBorder2}"/>
+
+            <Border Style="{DynamicResource StackBorder}" Margin="5">
+                <StackPanel>
+                    <TextBlock x:Name="VehicleNameTB" Style="{DynamicResource Text}"/>
+                    <TextBlock x:Name="VehicleTypeTB" Style="{DynamicResource Text}"/>
+                    <TextBlock x:Name="StatusTB" Style="{DynamicResource Text}" />
+                </StackPanel>
+            </Border>
+
+            <StackPanel Margin="5">
+                <TextBlock Text="Заряд аккумулятора (%)" Style="{DynamicResource Text}" />
+                <TextBox x:Name="EnergyTB" Height="30" Margin="5"/>
+                <TextBlock Text="Парковка" Style="{DynamicResource Text}" />
+                <ComboBox x:Name="ParkingCB" Height="32" Margin="5" DisplayMemberPath="Name"/>
+
+                <Button Content="Сохранить изменения" Height="40" Margin="5" Click="SaveButton_Click" Style="{DynamicResource ReverseButton}"/>
+
+                <Button x:Name="StatusButton" Content="Отключить транспорт" Height="40" Click="StatusButton_Click"/>
+
+                <Button Content="Закрыть" Height="35" Margin="5" Click="CloseButton_Click"/>
+            </StackPanel>
+        </StackPanel>
     </Grid>
 </Window>

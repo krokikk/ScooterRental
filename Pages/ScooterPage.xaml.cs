@@ -94,5 +94,6 @@ namespace ScooterRental.Pages
             Window window = new WorkWithScooterWindow(currentUser, currentVechicle);
             window.Show();
         }
+
     }
 }
